@@ -7,6 +7,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Loader2 } from 'lucide-react';
 import { api } from '@/lib/api';
+import PasswordInput from '@/components/admin/PasswordInput';
 
 function LoginForm() {
   const router = useRouter();
@@ -32,7 +33,7 @@ function LoginForm() {
   return (
     <form onSubmit={submit} className="flex flex-col gap-4">
       <label className="a-label">Email<input name="email" type="email" required autoComplete="username" className="a-input min-h-[48px]" /></label>
-      <label className="a-label">Password<input name="password" type="password" required autoComplete="current-password" className="a-input min-h-[48px]" /></label>
+      <label className="a-label">Password<PasswordInput name="password" required autoComplete="current-password" className="a-input min-h-[48px]" /></label>
       {error && <p role="alert" className="rounded-[10px] bg-[#FDE7E5] px-4 py-3 text-sm text-[#9B1C14]">{error}</p>}
       <button type="submit" disabled={busy} className="a-btn a-btn-gold min-h-[48px] text-[15px]">{busy ? <><Loader2 className="h-4 w-4 animate-spin" />Signing in…</> : 'Log in'}</button>
     </form>

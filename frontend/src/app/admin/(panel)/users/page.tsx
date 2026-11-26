@@ -6,6 +6,7 @@ import { label, timeAgo } from '@/lib/format';
 import { ErrorNote, Loading, Modal, PageHeader, Pill, useAction, useApi } from '@/components/admin/ui';
 import { useMe } from '@/components/admin/AdminShell';
 import { PHONE_PATTERN } from '@/components/admin/ResourceManager';
+import PasswordInput from '@/components/admin/PasswordInput';
 
 interface User { id: string; name: string; email: string; phone: string | null; role: string; active: boolean; lastActiveAt: string | null }
 interface Perms { modules: string[]; roles: string[]; granted: string[] }
@@ -113,7 +114,7 @@ function UserModal({ user, isOwner, onClose, onSaved }: { user: User | null; isO
         <label className="a-label">Email (for login)<input className="a-input" type="email" required maxLength={120} disabled={!!user} value={v.email} onChange={(e) => setV({ ...v, email: e.target.value })} /></label>
         <label className="a-label">Phone<input className="a-input" type="tel" pattern={PHONE_PATTERN} title="A phone number, e.g. 0911 234 567 or +251 911 234 567" value={v.phone} onChange={(e) => setV({ ...v, phone: e.target.value })} /></label>
         <label className="a-label sm:col-span-2">{user ? 'New password (leave empty to keep)' : 'Temporary password'}
-          <input className="a-input" type="password" autoComplete="new-password" minLength={8} maxLength={200} required={!user} value={v.password} onChange={(e) => setV({ ...v, password: e.target.value })} />
+          <PasswordInput className="a-input" autoComplete="new-password" minLength={8} maxLength={200} required={!user} value={v.password} onChange={(e) => setV({ ...v, password: e.target.value })} />
           <span className="text-xs font-normal text-muted">At least 8 characters, with letters and numbers. A new password signs this person out everywhere.</span>
         </label>
         {user && <label className="flex items-center gap-2.5 text-sm sm:col-span-2"><input type="checkbox" checked={v.active} onChange={(e) => setV({ ...v, active: e.target.checked })} className="h-[18px] w-[18px] accent-teal" />Account active (untick to block login)</label>}

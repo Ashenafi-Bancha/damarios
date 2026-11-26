@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { api } from '@/lib/api';
 import { ErrorNote, PageHeader, useAction } from '@/components/admin/ui';
 import { useMe } from '@/components/admin/AdminShell';
+import PasswordInput from '@/components/admin/PasswordInput';
 
 const ROLE_NAME: Record<string, string> = { OWNER: 'Owner', MANAGER: 'Manager', DESIGNER: 'Designer', ACCOUNTANT: 'Accountant / HR', STOREKEEPER: 'Store keeper', SALES: 'Sales' };
 
@@ -45,14 +46,14 @@ export default function AccountPage() {
           <h2 className="mb-3 font-display text-[17px] font-bold">Change password</h2>
           <form onSubmit={submit} className="grid max-w-md gap-3.5">
             <label className="a-label">Current password
-              <input className="a-input" type="password" autoComplete="current-password" required maxLength={200} value={v.current} onChange={(e) => setV({ ...v, current: e.target.value })} />
+              <PasswordInput className="a-input" autoComplete="current-password" required maxLength={200} value={v.current} onChange={(e) => setV({ ...v, current: e.target.value })} />
             </label>
             <label className="a-label">New password
-              <input className="a-input" type="password" autoComplete="new-password" required minLength={8} maxLength={200} value={v.password} onChange={(e) => setV({ ...v, password: e.target.value })} aria-invalid={weak} />
+              <PasswordInput className="a-input" autoComplete="new-password" required minLength={8} maxLength={200} value={v.password} onChange={(e) => setV({ ...v, password: e.target.value })} aria-invalid={weak} />
               <span className={weak ? 'text-xs font-normal text-[#B42318]' : 'text-xs font-normal text-muted'}>At least 8 characters, with letters and numbers.</span>
             </label>
             <label className="a-label">Repeat the new password
-              <input className="a-input" type="password" autoComplete="new-password" required maxLength={200} value={v.confirm} onChange={(e) => setV({ ...v, confirm: e.target.value })} aria-invalid={mismatch} />
+              <PasswordInput className="a-input" autoComplete="new-password" required maxLength={200} value={v.confirm} onChange={(e) => setV({ ...v, confirm: e.target.value })} aria-invalid={mismatch} />
               {mismatch && <span className="text-xs font-normal text-[#B42318]">The two passwords are not the same.</span>}
             </label>
             <ErrorNote error={act.error} />
