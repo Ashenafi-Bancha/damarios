@@ -28,7 +28,7 @@ const isBot = (body: unknown) => typeof (body as { website?: unknown })?.website
 /** Everything the public website needs, in one call. */
 r.get('/site', ah(async (req, res) => {
   const lang = req.query.lang === 'am' ? 'am' : 'en';
-  const [contentRows, products, courses, news, gallery, contact, opening] = await Promise.all([
+  const [contentRows, products, courses, news, gallery, contact, opening, jobs] = await Promise.all([
     prisma.siteContent.findMany({ where: { lang: { in: [lang, 'en'] } } }),
     prisma.product.findMany({ where: { published: true }, orderBy: { sortOrder: 'asc' } }),
     prisma.course.findMany({ where: { published: true }, orderBy: [{ department: 'asc' }, { sortOrder: 'asc' }] }),
@@ -36,12 +36,14 @@ r.get('/site', ah(async (req, res) => {
     prisma.galleryItem.findMany({ where: { published: true }, orderBy: { createdAt: 'desc' } }),
     prisma.setting.findUnique({ where: { key: 'contact' } }),
     prisma.setting.findUnique({ where: { key: 'openingDate' } }),
+    // Open positions for the Careers section (only what visitors need to see).
+    prisma.job.findMany({ where: { published: true }, orderBy: { createdAt: 'desc' }, select: { id: true, title: true, kind: true, description: true, createdAt: true }, take: 20 }),
   ]);
   // Requested language wins; English fills the gaps.
   const content: Record<string, unknown> = {};
   for (const row of contentRows.filter((c) => c.lang === 'en')) content[row.section] = row;
   for (const row of contentRows.filter((c) => c.lang === lang && lang !== 'en')) content[row.section] = row;
-  res.json({ content, products, courses, news, gallery, contact: contact?.value ?? null, openingDate: opening?.value ?? null });
+  res.json({ content, products, courses, news, gallery, contact: contact?.value ?? null, openingDate: opening?.value ?? null, jobs });
 }));
 
 r.post('/uploads', formLimiter, ...imageUploadRoute(5));

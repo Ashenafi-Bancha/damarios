@@ -12,6 +12,7 @@ import { Collection } from './Collection';
 import { Vision } from './Vision';
 import { Admissions, Training } from './Training';
 import { Gallery, News } from './Gallery';
+import { Careers } from './Careers';
 import { Contact, Footer, telUrl, tgUrl } from './Contact';
 import { TelegramIcon, WhatsAppIcon } from './Icons';
 import { whatsappUrl } from '@/lib/forms';
@@ -82,6 +83,7 @@ function Page({ initial }: { initial: SiteData }) {
           <Admissions />
           <Gallery />
           <News />
+          <Careers />
           <Contact />
         </main>
         <Footer />

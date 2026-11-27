@@ -76,7 +76,7 @@ export function Contact() {
 }
 
 export function Footer() {
-  const { tx } = useSite();
+  const { tx, site } = useSite();
   const [contact, setContact] = useState('');
   const [joined, setJoined] = useState<'idle' | 'sending' | 'ok' | 'err'>('idle');
   const [joinError, setJoinError] = useState('');
@@ -102,7 +102,7 @@ export function Footer() {
   const cols: [string, [string, string][]][] = [
     [tx('Production', 'ምርት'), [[tx('Garments', 'አልባሳት'), '#production'], [tx('Spices', 'ቅመማ ቅመም'), '#production'], [tx('Wholesale & export', 'ጅምላ እና ኤክስፖርት'), '#enquiry']]],
     [tx('Training', 'ስልጠና'), [[tx('Fashion design', 'ፋሽን ዲዛይን'), '#training'], [tx('Culinary arts', 'የምግብ ዝግጅት'), '#training'], [tx('Beautification', 'የውበት ሙያ'), '#training'], [tx('Apply', 'ያመልክቱ'), '#apply']]],
-    [tx('DaMarios', 'ዳማሪዮስ'), [[tx('About', 'ስለ እኛ'), '#about'], [tx('Gallery', 'የፎቶ ማዕከል'), '#gallery'], [tx('News', 'ዜና'), '#news'], [tx('Contact', 'ያግኙን'), '#contact']]],
+    [tx('DaMarios', 'ዳማሪዮስ'), [[tx('About', 'ስለ እኛ'), '#about'], [tx('Gallery', 'የፎቶ ማዕከል'), '#gallery'], [tx('News', 'ዜና'), '#news'], ...(site.jobs.length ? [[tx('Careers', 'ሥራ'), '#careers'] as [string, string]] : []), [tx('Contact', 'ያግኙን'), '#contact']]],
   ];
 
   return (

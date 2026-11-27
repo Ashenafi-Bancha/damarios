@@ -10,6 +10,7 @@ export function normalizeSite(data: Partial<SiteData>): SiteData {
     courses: Array.isArray(data.courses) ? data.courses : [],
     news: Array.isArray(data.news) ? data.news : [],
     gallery: Array.isArray(data.gallery) ? data.gallery : [],
+    jobs: Array.isArray(data.jobs) ? data.jobs : [],
     contact: { ...FALLBACK_SITE.contact!, ...(data.contact ?? {}) },
     openingDate: (data.openingDate as string | null | undefined) ?? FALLBACK_SITE.openingDate,
   };

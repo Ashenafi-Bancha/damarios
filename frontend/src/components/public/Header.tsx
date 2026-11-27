@@ -31,7 +31,7 @@ function LangSwitch({ dark = false, className = '' }: { dark?: boolean; classNam
 }
 
 export default function Header() {
-  const { t, tx } = useSite();
+  const { t, tx, site } = useSite();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -53,6 +53,8 @@ export default function Header() {
     { href: '#training', name: t.training },
     { href: '#gallery', name: t.gallery },
     { href: '#news', name: t.news },
+    // Shown only while at least one job is open.
+    ...(site.jobs.length ? [{ href: '#careers', name: tx('Careers', 'ሥራ') }] : []),
     { href: '#contact', name: t.contact },
   ];
   // Phone menu: the same links, plus the two actions placed after their sections.

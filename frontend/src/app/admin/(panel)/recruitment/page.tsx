@@ -24,8 +24,8 @@ export default function RecruitmentPage() {
 
   return (
     <>
-      <PageHeader title="Recruitment" sub="Jobs marked “shown” appear on the website. Applications and casting requests come back here." />
-      <ResourceManager<Job> key="jobs" endpoint="/admin/recruitment/jobs" noun="job" title="Open jobs" search={false}
+      <PageHeader title="Recruitment" sub="Jobs marked “Show on website” appear in the Careers section of the website. Applications from there arrive below." />
+      <ResourceManager<Job> key="jobs" endpoint="/admin/recruitment/jobs" noun="job" title="Open jobs" search={false} publicContent onChange={apps.reload}
         columns={[
           { label: 'Job', render: (j) => <button type="button" onClick={() => setJobId(jobId === j.id ? '' : j.id)} className={clsx('font-semibold hover:text-teal', jobId === j.id && 'text-teal underline')}>{j.title}</button> },
           { label: 'Type', render: (j) => j.kind },
@@ -33,8 +33,10 @@ export default function RecruitmentPage() {
           { label: 'Website', render: (j) => (j.published ? <span className="text-[#1E6B34]">Shown</span> : <span className="text-muted">Hidden</span>) },
         ]}
         fields={[
-          { name: 'title', label: 'Job title', required: true }, { name: 'kind', label: 'Type', placeholder: 'Full time, Casting…' },
-          { name: 'description', label: 'Description', type: 'textarea' }, { name: 'published', label: 'Show on website', type: 'checkbox' },
+          { name: 'title', label: 'Job title', required: true, minLength: 2, maxLength: 120, placeholder: 'Tailor, Fashion design trainer…' },
+          { name: 'kind', label: 'Type', required: true, maxLength: 40, placeholder: 'Full time, Part time, Contract…' },
+          { name: 'description', label: 'Description (duties, requirements, how to apply)', type: 'textarea', maxLength: 5000 },
+          { name: 'published', label: 'Show on website (Careers section)', type: 'checkbox' },
         ]}
         defaults={{ kind: 'Full time', published: true }}
       />
@@ -60,8 +62,8 @@ export default function RecruitmentPage() {
                         <div className="text-[13px] text-muted">{a.job?.title ?? 'General'} · {timeAgo(a.createdAt)}</div>
                         {a.note && <div className="text-xs text-muted">{a.note}</div>}
                         <div className="flex flex-wrap gap-2 text-[13px] font-semibold">
-                          <a href={`tel:${a.phone}`} className="text-teal">Call</a>
-                          {a.attachmentUrl && <a href={a.attachmentUrl} target="_blank" rel="noreferrer" className="text-teal">Photo</a>}
+                          <a href={`tel:${a.phone.replace(/[^\d+]/g, '')}`} className="text-teal">Call {a.phone}</a>
+                          {a.attachmentUrl && <a href={a.attachmentUrl} target="_blank" rel="noreferrer" className="text-teal">View CV</a>}
                         </div>
                         <div className="mt-1 flex flex-wrap gap-1.5">
                           {stage !== 'HIRED' && STAGES[i + 1] !== 'HIRED' && <button type="button" disabled={act.busy} onClick={() => move(a, STAGES[i + 1])} className="a-btn a-btn-line min-h-[32px] px-2.5 text-xs">→ {STAGE_NAME[STAGES[i + 1]]}</button>}

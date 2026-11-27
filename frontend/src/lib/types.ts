@@ -15,6 +15,7 @@ export type OrderType = 'WHOLESALE' | 'EXPORT' | 'CUSTOM_DESIGN' | 'BESPOKE' | '
 export interface Product { id: string; name: string; division: Division; description: string; packSizes: string; markets: string; imageUrl?: string | null }
 export interface Course { id: string; name: string; department: TrainingDept; duration: string; fee: string | number; description: string }
 export interface NewsPost { id: string; title: string; kind: string; body: string; date: string; imageUrl?: string | null }
+export interface JobPost { id: string; title: string; kind: string; description: string; createdAt: string }
 export interface GalleryItem { id: string; title: string; category: GalleryCategory; imageUrl?: string | null; tall: boolean }
 
 export interface Contact {
@@ -28,6 +29,8 @@ export interface SiteData {
   courses: Course[];
   news: NewsPost[];
   gallery: GalleryItem[];
+  /** Open positions shown in the Careers section. */
+  jobs: JobPost[];
   contact: Contact | null;
   openingDate: string | null;
   /** True when the API was unreachable and sample content is shown. */

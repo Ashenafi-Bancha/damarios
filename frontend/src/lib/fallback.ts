@@ -40,6 +40,7 @@ export const FALLBACK_SITE: SiteData = {
     { id: 'n2', title: 'First graduation ceremony', kind: 'Graduation', body: '', date: '2026-10-20', imageUrl: '/images/news-graduation.jpg' },
     { id: 'n3', title: '[First export shipment / market fair]', kind: 'Production', body: '', date: '2026-09-25', imageUrl: '/images/news-market.jpg' },
   ],
+  jobs: [],
   gallery: [
     { id: 'g1', title: 'Garment production line', category: 'GARMENTS', tall: true, imageUrl: '/images/gallery-tailor.jpg' }, { id: 'g2', title: 'Spice cleaning & grinding', category: 'SPICES', tall: false, imageUrl: '/images/gallery-chili.jpg' },
     { id: 'g3', title: 'Fashion students at work', category: 'TRAINING', tall: false, imageUrl: '/images/gallery-studio.jpg' }, { id: 'g4', title: 'Culinary class', category: 'TRAINING', tall: false, imageUrl: '/images/gallery-chef.jpg' },
