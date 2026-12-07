@@ -29,6 +29,8 @@ da-marios/
 └── docker-compose.yml    Local PostgreSQL on port 5436
 ```
 
+For how the system is built, how to add a business module, and the phased roadmap, see [ARCHITECTURE.md](ARCHITECTURE.md).
+
 ## Run it locally
 
 You need **Node.js 22** and **Docker Desktop** (or your own PostgreSQL).

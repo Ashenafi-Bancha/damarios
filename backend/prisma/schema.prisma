@@ -160,6 +160,10 @@ enum OrderType {
   EXPORT
   /// An employer asking to hire skilled graduates (Global Placement). Stays a website request; never an order.
   PLACEMENT
+  /// A supplier offering cotton, fabric, accessories, packaging or services (supplier portal). Never an order.
+  SUPPLIER
+  /// An investor or partner (investor relations). Never an order.
+  PARTNERSHIP
 }
 
 enum RequestStatus {

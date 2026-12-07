@@ -5,8 +5,8 @@ import { useBlock, useSite } from './SiteContext';
 import Reveal from './Reveal';
 import Photo from './Photo';
 
-const CRAFTS = ['Garment production', 'Ethiopian handweaving', 'Skill training', 'Fashion design', 'Culinary arts', 'Makeup & hairdressing', 'Global placement'];
-const CRAFTS_AM = ['የአልባሳት ምርት', 'የኢትዮጵያ የእጅ ሽመና', 'የክህሎት ስልጠና', 'ፋሽን ዲዛይን', 'የምግብ ዝግጅት', 'ሜካፕ እና የፀጉር ሥራ', 'ዓለም አቀፍ የሥራ ምደባ'];
+const CRAFTS = ['Made in Ethiopia', 'Garment production', 'Ethiopian handweaving', 'From cotton to clothing', 'Skill training', 'Fashion design', 'Culinary arts', 'Makeup & hairdressing', 'Global placement'];
+const CRAFTS_AM = ['በኢትዮጵያ የተሠራ', 'የአልባሳት ምርት', 'የኢትዮጵያ የእጅ ሽመና', 'ከጥጥ እስከ ልብስ', 'የክህሎት ስልጠና', 'ፋሽን ዲዛይን', 'የምግብ ዝግጅት', 'ሜካፕ እና የፀጉር ሥራ', 'ዓለም አቀፍ የሥራ ምደባ'];
 
 export function Marquee() {
   const { lang } = useSite();

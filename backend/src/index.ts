@@ -3,7 +3,7 @@ import { createApp } from './app';
 import { prisma } from './lib/prisma';
 
 const server = createApp().listen(config.port, () => {
-  console.log(`DaMarios API running on port ${config.port} (${config.isProd ? 'production' : 'development'})`);
+  console.log(`Damario's Apparel Hub API running on port ${config.port} (${config.isProd ? 'production' : 'development'})`);
   console.log(`Photo storage: ${config.spaces ? `DigitalOcean Spaces (${config.spaces.bucket})` : 'local uploads/ folder'}`);
 });
 

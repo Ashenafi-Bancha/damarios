@@ -7,6 +7,7 @@ import { requireModule } from '../../lib/auth';
 import { logActivity } from '../../lib/activity';
 import { notifyTelegram } from '../../lib/telegram';
 import { ORDER_CODE, withNextCode } from '../../lib/codes';
+import { isOrderType } from '../../lib/requests';
 import { int, money, nullableDate, nullableId, nullableText, positiveMoney, queryEnum, text } from '../../lib/validate';
 
 const r = Router();
@@ -19,8 +20,8 @@ const STAGE_LABEL: Record<OrderStage, string> = {
 
 const orderSchema = z.object({
   customerId: nullableId,
-  // Placement enquiries are employer requests, not garment orders.
-  type: z.nativeEnum(OrderType).refine((t) => t !== 'PLACEMENT', 'is not an order type').default('CUSTOM_DESIGN'),
+  // Placement, supplier and partnership enquiries are not sales, so they are not order types.
+  type: z.nativeEnum(OrderType).refine(isOrderType, 'is not an order type').default('CUSTOM_DESIGN'),
   title: text(2, 160),
   quantity: int(1, 10_000_000).default(1),
   total: money.default(0),
@@ -144,7 +145,7 @@ requests.patch('/:id', guard, ah(async (req, res) => {
 requests.post('/:id/convert', guard, ah(async (req, res) => {
   const extra = z.object({ customerType: z.nativeEnum(CustomerType).optional() }).parse(req.body ?? {});
   const reqRow = await prisma.request.findUniqueOrThrow({ where: { id: req.params.id } });
-  if (reqRow.type === 'PLACEMENT') throw new HttpError(400, 'A placement enquiry is handled by contacting the employer, not as an order');
+  if (!isOrderType(reqRow.type)) throw new HttpError(400, 'This enquiry is followed up by contacting the person, not as an order');
   if (reqRow.orderId) return res.json(await prisma.order.findUnique({ where: { id: reqRow.orderId } }));
 
   const order = await withNextCode(ORDER_CODE, (code) => prisma.$transaction(async (tx) => {

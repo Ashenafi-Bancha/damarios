@@ -104,7 +104,7 @@ export function Footer() {
     [tx('Production', 'ምርት'), [[tx('Garments', 'አልባሳት'), '#production'], [tx('Spices', 'ቅመማ ቅመም'), '#production'], [tx('Wholesale & export', 'ጅምላ እና ኤክስፖርት'), '#enquiry']]],
     [tx('Training', 'ስልጠና'), [[tx('Fashion design', 'ፋሽን ዲዛይን'), '#training'], [tx('Culinary arts', 'የምግብ ዝግጅት'), '#training'], [tx('Beautification', 'የውበት ሙያ'), '#training'], [tx('Apply', 'ያመልክቱ'), '#apply']]],
     [tx('Placement', 'የሥራ ምደባ'), [[tx('How it works', 'እንዴት ይሠራል'), '#placement'], [tx('For employers', 'ለቀጣሪዎች'), '#hire'], [tx('For graduates', 'ለምሩቃን'), '#apply']]],
-    [tx('Damario’s', 'ዳማሪዮስ'), [[tx('About', 'ስለ እኛ'), '#about'], [tx('Gallery', 'የፎቶ ማዕከል'), '#gallery'], [tx('News', 'ዜና'), '#news'], ...(site.jobs.length ? [[tx('Careers', 'ሥራ'), '#careers'] as [string, string]] : []), [tx('Contact', 'ያግኙን'), '#contact']]],
+    [tx('Damario’s', 'ዳማሪዮስ'), [[tx('About', 'ስለ እኛ'), '#about'], [tx('Why it matters', 'ለምን አስፈላጊ ነው'), '#impact'], [tx('Partners & investors', 'አጋሮች እና ባለሀብቶች'), '#partners'], [tx('Gallery', 'የፎቶ ማዕከል'), '#gallery'], [tx('News', 'ዜና'), '#news'], ...(site.jobs.length ? [[tx('Careers', 'ሥራ'), '#careers'] as [string, string]] : []), [tx('Contact', 'ያግኙን'), '#contact']]],
   ];
 
   return (

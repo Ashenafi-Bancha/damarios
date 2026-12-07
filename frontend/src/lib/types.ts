@@ -10,7 +10,7 @@ export interface ContentBlock {
 export type Division = 'GARMENT' | 'SPICE';
 export type TrainingDept = 'FASHION' | 'CULINARY' | 'BEAUTY';
 export type GalleryCategory = 'GARMENTS' | 'SPICES' | 'TRAINING' | 'EVENTS';
-export type OrderType = 'WHOLESALE' | 'EXPORT' | 'CUSTOM_DESIGN' | 'BESPOKE' | 'CULTURAL' | 'PRODUCTION' | 'PLACEMENT';
+export type OrderType = 'WHOLESALE' | 'EXPORT' | 'CUSTOM_DESIGN' | 'BESPOKE' | 'CULTURAL' | 'PRODUCTION' | 'PLACEMENT' | 'SUPPLIER' | 'PARTNERSHIP';
 
 export interface Product { id: string; name: string; division: Division; description: string; packSizes: string; markets: string; imageUrl?: string | null }
 export interface Course { id: string; name: string; department: TrainingDept; duration: string; fee: string | number; description: string }

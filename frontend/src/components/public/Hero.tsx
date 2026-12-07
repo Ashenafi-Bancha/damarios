@@ -75,15 +75,15 @@ export default function Hero() {
             </p>
           </div>
           <div className={'flex min-w-0 flex-[1_1_380px] flex-col gap-6 ' + fade(0.55).className} style={fade(0.55).style}>
-            <a href="#vision" className="group flex max-w-[540px] items-center gap-4 rounded-xl border border-white/15 bg-white/[.06] p-3 pr-5 backdrop-blur-sm transition-colors hover:border-gold/60 md:gap-6 md:p-3.5 md:pr-7">
+            <a href="#impact" className="group flex max-w-[540px] items-center gap-4 rounded-xl border border-white/15 bg-white/[.06] p-3 pr-5 backdrop-blur-sm transition-colors hover:border-gold/60 md:gap-6 md:p-3.5 md:pr-7">
               <span className="relative block h-[150px] w-[128px] flex-none overflow-hidden rounded-lg md:h-[220px] md:w-[188px]">
                 <Image src="/images/shimena-loom.jpg" alt={tx('Handwoven fabric on a loom', 'በሽመና መሣሪያ ላይ ያለ የእጅ ሽመና ጨርቅ')} fill sizes="(min-width: 768px) 188px, 128px" priority className="object-cover transition-transform duration-700 group-hover:scale-110" />
               </span>
               <span className="flex min-w-0 flex-col gap-2 md:gap-2.5">
                 <span className="w-fit rounded-full bg-gold px-2.5 py-0.5 text-[11px] font-bold tracking-wider text-ink md:text-xs">{tx('COMING SOON', 'በቅርቡ')}</span>
-                <span className="font-serif text-2xl leading-tight text-white md:text-[32px]">{tx('Ethiopian weaving, made modern', 'የኢትዮጵያ ሽመና፣ በዘመናዊ ዲዛይን')}</span>
-                <span className="hidden text-sm leading-relaxed text-muted-mist sm:block">{tx('Handcraft from local weavers, blended with modern design.', 'የአገር ውስጥ ሸማኞች የእጅ ጥበብ ከዘመናዊ ዲዛይን ጋር ተዋሕዶ።')}</span>
-                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold">{tx('Our vision for ሽመና', 'የሽመና ራዕያችን')} <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" /></span>
+                <span className="font-serif text-2xl leading-tight text-white md:text-[32px]">{tx('Garment industry opening in Wolaita Sodo', 'የአልባሳት ኢንዱስትሪ በወላይታ ሶዶ')}</span>
+                <span className="hidden text-sm leading-relaxed text-muted-mist sm:block">{tx('Wolaita’s weaving heritage and educated youth, with modern technology.', 'የወላይታ የሽመና ቅርስና የተማረ ወጣት ከዘመናዊ ቴክኖሎጂ ጋር።')}</span>
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold">{tx('Why it matters', 'ለምን አስፈላጊ ነው')} <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" /></span>
               </span>
             </a>
             <p className="lead text-muted-mist">{hero.body}</p>

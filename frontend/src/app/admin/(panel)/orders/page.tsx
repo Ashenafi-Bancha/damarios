@@ -22,7 +22,7 @@ interface WebRequest {
 
 const STAGES = ['NEW', 'QUOTED', 'SAMPLE', 'IN_PRODUCTION', 'QUALITY_CHECK', 'READY', 'DELIVERED'];
 const TYPES = ['WHOLESALE', 'EXPORT', 'PRODUCTION', 'CUSTOM_DESIGN', 'BESPOKE', 'CULTURAL'];
-const TYPE_TONE: Record<string, string> = { WHOLESALE: 'teal', EXPORT: 'blue', CULTURAL: 'orange', CUSTOM_DESIGN: 'purple', BESPOKE: 'purple', PRODUCTION: 'blue', PLACEMENT: 'green' };
+const TYPE_TONE: Record<string, string> = { WHOLESALE: 'teal', EXPORT: 'blue', CULTURAL: 'orange', CUSTOM_DESIGN: 'purple', BESPOKE: 'purple', PRODUCTION: 'blue', PLACEMENT: 'green', SUPPLIER: 'orange', PARTNERSHIP: 'purple' };
 
 function OrdersPage() {
   const params = useSearchParams();
@@ -179,6 +179,8 @@ function RequestsList({ data, loading, error, reload }: { data: WebRequest[] | n
                 {(r.product || r.quantity || r.country) && (
                   <div className="mt-1 text-sm font-medium">{(r.type === 'PLACEMENT'
                     ? [r.product ? `Skills: ${r.product}` : '', r.quantity ? `People: ${r.quantity}` : '', r.country]
+                    : r.type === 'SUPPLIER' ? [r.product ? `Supplies: ${r.product}` : '', r.country]
+                    : r.type === 'PARTNERSHIP' ? [r.product ? `Interest: ${r.product}` : '', r.country]
                     : [r.product, r.quantity, r.country, r.currency ? `quote in ${r.currency}` : '']).filter(Boolean).join(' · ')}</div>
                 )}
                 <div className="mt-1 text-sm text-muted">{[r.phone, r.email, r.telegram].filter(Boolean).join(' · ')}{r.neededBy ? ` · needed ${gcDate(r.neededBy)}` : ''}{r.budget ? ` · ${r.budget}` : ''} · {timeAgo(r.createdAt)}</div>
@@ -188,7 +190,7 @@ function RequestsList({ data, loading, error, reload }: { data: WebRequest[] | n
               <div className="flex flex-wrap gap-2">
                 {r.phone && <a href={`tel:${r.phone}`} className="a-btn a-btn-line">Call</a>}
                 {r.email && <a href={`mailto:${r.email}`} className="a-btn a-btn-line">Email</a>}
-                {r.status !== 'CONVERTED' && r.type !== 'PLACEMENT' && <button type="button" disabled={busy} onClick={() => run(() => api(`/admin/requests/${r.id}/convert`, { method: 'POST', body: {} })).then(reload)} className="a-btn a-btn-ink">Make order</button>}
+                {r.status !== 'CONVERTED' && !['PLACEMENT', 'SUPPLIER', 'PARTNERSHIP'].includes(r.type) && <button type="button" disabled={busy} onClick={() => run(() => api(`/admin/requests/${r.id}/convert`, { method: 'POST', body: {} })).then(reload)} className="a-btn a-btn-ink">Make order</button>}
                 {r.status === 'NEW' && <button type="button" disabled={busy} onClick={() => run(() => api(`/admin/requests/${r.id}`, { method: 'PATCH', body: { status: 'CONTACTED' } })).then(reload)} className="a-btn a-btn-line">Mark contacted</button>}
                 {r.status !== 'CLOSED' && r.status !== 'CONVERTED' && <button type="button" disabled={busy} onClick={() => run(() => api(`/admin/requests/${r.id}`, { method: 'PATCH', body: { status: 'CLOSED' } })).then(reload)} className="a-btn text-muted hover:bg-paper">Close</button>}
               </div>

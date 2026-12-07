@@ -10,10 +10,12 @@ import { About, Marquee } from './Sections';
 import { Enquiry, Production } from './Production';
 import { Collection } from './Collection';
 import { Vision } from './Vision';
+import { Impact } from './Impact';
 import { Admissions, Training } from './Training';
 import { Gallery, News } from './Gallery';
 import { Careers } from './Careers';
 import { Placement } from './Placement';
+import { Partners } from './Partners';
 import { Contact, Footer, telUrl, tgUrl } from './Contact';
 import { TelegramIcon, WhatsAppIcon } from './Icons';
 import { whatsappUrl } from '@/lib/forms';
@@ -77,6 +79,7 @@ function Page({ initial }: { initial: SiteData }) {
           <Marquee />
           <About />
           <Vision />
+          <Impact />
           <Production />
           <Collection />
           <Enquiry />
@@ -86,6 +89,7 @@ function Page({ initial }: { initial: SiteData }) {
           <Gallery />
           <News />
           <Careers />
+          <Partners />
           <Contact />
         </main>
         <Footer />

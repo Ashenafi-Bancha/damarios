@@ -15,14 +15,14 @@ const ethiopicSans = Noto_Sans_Ethiopic({ subsets: ['ethiopic'], weight: ['400',
 
 const ON_VERCEL = Boolean(process.env.VERCEL);
 
-const DESCRIPTION = 'Damario’s Apparel Hub, Wolaita Sodo, Ethiopia: ethical garment production from Ethiopian handwoven fabric for local and international markets, skill training in fashion design, culinary arts and beautification, and global job placement for skilled graduates.';
+const DESCRIPTION = 'Damario’s Apparel Hub, a garment industry opening in Wolaita Sodo, Ethiopia: ethical garment production from Ethiopian handwoven fabric for local and international markets, skill training in fashion design, culinary arts and beautification, and global job placement for skilled graduates.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: `${BRAND.name} · Garment Production, Skill Training, Global Placement`, template: `%s · ${BRAND.short}` },
   description: DESCRIPTION,
   applicationName: BRAND.name,
-  keywords: ['Damario’s Apparel Hub', 'Damarios', 'apparel Ethiopia', 'garment manufacturing Ethiopia', 'ethical garment production', 'skill training Ethiopia', 'job placement Ethiopia', 'workforce development', 'Wolaita Sodo', 'Ethiopian garments', 'Ethiopian handweaving', 'Wolaita dinguza', 'Ethiopian spices', 'berbere', 'fashion design training Ethiopia', 'culinary training', 'beauty training'],
+  keywords: ['Damario’s Apparel Hub', 'Damarios', 'apparel Ethiopia', 'garment manufacturing Ethiopia', 'ethical garment production', 'skill training Ethiopia', 'job placement Ethiopia', 'workforce development', 'Made in Ethiopia', 'Wolaita garment industry', 'Ethiopian cotton', 'invest in Ethiopia', 'garment suppliers Ethiopia', 'Wolaita Sodo', 'Ethiopian garments', 'Ethiopian handweaving', 'Wolaita dinguza', 'Ethiopian spices', 'berbere', 'fashion design training Ethiopia', 'culinary training', 'beauty training'],
   alternates: { canonical: '/', languages: { en: '/', am: '/?lang=am' } },
   openGraph: {
     title: BRAND.name,

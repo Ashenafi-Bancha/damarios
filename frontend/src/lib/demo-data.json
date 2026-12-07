@@ -167,11 +167,29 @@
    "data": null
   },
   {
+   "id": "cmxdvcgc9000st5gvxfkvn2ph",
+   "section": "impact",
+   "lang": "en",
+   "headline": "Made in Wolaita. *Built for the future.*",
+   "body": "Clothing is one of our most basic needs, after food and shelter. Making it here, from Ethiopian cotton and Wolaita’s weaving heritage, keeps jobs, skills and pride at home. Damario’s Apparel Hub is part of Ethiopia’s move from an agriculture-led to an industry-led economy, and from imported clothing to Made in Ethiopia.",
+   "visible": true,
+   "data": null
+  },
+  {
    "id": "cmw9n3qoj0011tpdkc4xa0gpp",
    "section": "news",
    "lang": "en",
    "headline": "Stories from *the center*.",
    "body": "",
+   "visible": true,
+   "data": null
+  },
+  {
+   "id": "cmxdvcgci000tt5gv7q6g3i1c",
+   "section": "partners",
+   "lang": "en",
+   "headline": "Grow *with us*.",
+   "body": "Cotton farmers, fabric and accessory suppliers, service providers, investors and development partners: Damario’s is building a garment industry in Wolaita Sodo, and we are looking for partners to grow with.",
    "visible": true,
    "data": null
   },
@@ -313,11 +331,29 @@
    "data": null
   },
   {
+   "id": "cmxdvcgds001at5gvrqdszufl",
+   "section": "impact",
+   "lang": "am",
+   "headline": "በወላይታ የተመረተ፣ *ለነገ የተገነባ*።",
+   "body": "ልብስ ከምግብና ከመጠለያ ቀጥሎ መሠረታዊ ፍላጎታችን ነው። ከኢትዮጵያ ጥጥ እና ከወላይታ የሽመና ቅርስ እዚሁ ማምረት ሥራን፣ ክህሎትንና ኩራትን በአገራችን ያስቀራል። ዳማሪዮስ አፓረል ሀብ ኢትዮጵያ ከግብርና መር ወደ ኢንዱስትሪ መር ኢኮኖሚ፣ ከውጭ ከሚገቡ አልባሳት ወደ “በኢትዮጵያ የተሠራ” በምታደርገው ጉዞ ውስጥ አንድ እርምጃ ነው።",
+   "visible": true,
+   "data": null
+  },
+  {
    "id": "cmwkggaz5001h49426zywec3v",
    "section": "news",
    "lang": "am",
    "headline": "ከ*ማዕከላችን* የተገኙ ታሪኮች።",
    "body": "",
+   "visible": true,
+   "data": null
+  },
+  {
+   "id": "cmxdvcgdw001bt5gvi368ilue",
+   "section": "partners",
+   "lang": "am",
+   "headline": "*አብረን* እንደግ።",
+   "body": "የጥጥ አርሶ አደሮች፣ የጨርቅና የአክሰሰሪ አቅራቢዎች፣ አገልግሎት ሰጪዎች፣ ባለሀብቶች እና የልማት አጋሮች፦ ዳማሪዮስ በወላይታ ሶዶ የአልባሳት ኢንዱስትሪ እየገነባ ነው፤ አብረውን የሚያድጉ አጋሮችን እንፈልጋለን።",
    "visible": true,
    "data": null
   },
@@ -411,8 +447,8 @@
    "phone": null,
    "role": "OWNER",
    "active": true,
-   "lastActiveAt": "2026-12-07T19:00:10.629Z",
-   "createdAt": "2026-12-07T19:00:10.629Z"
+   "lastActiveAt": "2026-12-07T22:58:48.413Z",
+   "createdAt": "2026-12-07T22:58:48.413Z"
   }
  ],
  "/admin/permissions": {
@@ -1055,6 +1091,24 @@
     "body": "We connect our trained, certified graduates with employers in Ethiopia and abroad: garment factories, hotels, restaurants and salons get skilled, job-ready people, and young people get real work and a future.",
     "visible": true,
     "data": null
+   },
+   "impact": {
+    "id": "cmxdvcgc9000st5gvxfkvn2ph",
+    "section": "impact",
+    "lang": "en",
+    "headline": "Made in Wolaita. *Built for the future.*",
+    "body": "Clothing is one of our most basic needs, after food and shelter. Making it here, from Ethiopian cotton and Wolaita’s weaving heritage, keeps jobs, skills and pride at home. Damario’s Apparel Hub is part of Ethiopia’s move from an agriculture-led to an industry-led economy, and from imported clothing to Made in Ethiopia.",
+    "visible": true,
+    "data": null
+   },
+   "partners": {
+    "id": "cmxdvcgci000tt5gv7q6g3i1c",
+    "section": "partners",
+    "lang": "en",
+    "headline": "Grow *with us*.",
+    "body": "Cotton farmers, fabric and accessory suppliers, service providers, investors and development partners: Damario’s is building a garment industry in Wolaita Sodo, and we are looking for partners to grow with.",
+    "visible": true,
+    "data": null
    }
   },
   "products": [
@@ -1487,6 +1541,24 @@
     "lang": "am",
     "headline": "ከክህሎት *ወደ ሥራ*።",
     "body": "የሠለጠኑ እና የተረጋገጡ ምሩቃኖቻችንን በኢትዮጵያ እና በውጭ አገር ካሉ ቀጣሪዎች ጋር እናገናኛለን፦ የልብስ ፋብሪካዎች፣ ሆቴሎች፣ ምግብ ቤቶች እና የውበት ሳሎኖች ብቁ ባለሙያዎችን ያገኛሉ፤ ወጣቶችም እውነተኛ ሥራ እና የወደፊት ተስፋ ያገኛሉ።",
+    "visible": true,
+    "data": null
+   },
+   "impact": {
+    "id": "cmxdvcgds001at5gvrqdszufl",
+    "section": "impact",
+    "lang": "am",
+    "headline": "በወላይታ የተመረተ፣ *ለነገ የተገነባ*።",
+    "body": "ልብስ ከምግብና ከመጠለያ ቀጥሎ መሠረታዊ ፍላጎታችን ነው። ከኢትዮጵያ ጥጥ እና ከወላይታ የሽመና ቅርስ እዚሁ ማምረት ሥራን፣ ክህሎትንና ኩራትን በአገራችን ያስቀራል። ዳማሪዮስ አፓረል ሀብ ኢትዮጵያ ከግብርና መር ወደ ኢንዱስትሪ መር ኢኮኖሚ፣ ከውጭ ከሚገቡ አልባሳት ወደ “በኢትዮጵያ የተሠራ” በምታደርገው ጉዞ ውስጥ አንድ እርምጃ ነው።",
+    "visible": true,
+    "data": null
+   },
+   "partners": {
+    "id": "cmxdvcgdw001bt5gvi368ilue",
+    "section": "partners",
+    "lang": "am",
+    "headline": "*አብረን* እንደግ።",
+    "body": "የጥጥ አርሶ አደሮች፣ የጨርቅና የአክሰሰሪ አቅራቢዎች፣ አገልግሎት ሰጪዎች፣ ባለሀብቶች እና የልማት አጋሮች፦ ዳማሪዮስ በወላይታ ሶዶ የአልባሳት ኢንዱስትሪ እየገነባ ነው፤ አብረውን የሚያድጉ አጋሮችን እንፈልጋለን።",
     "visible": true,
     "data": null
    }
