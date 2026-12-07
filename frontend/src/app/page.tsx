@@ -1,11 +1,12 @@
 import HomePage from '@/components/public/HomePage';
 import { getSite } from '@/lib/site';
 import { SITE_URL } from '@/lib/siteUrl';
+import { BRAND } from '@/lib/brand';
 import type { SiteData } from '@/lib/types';
 
 export const revalidate = 60;
 
-/** Business details search engines read (name, place, contact, what DaMarios offers). Placeholder values are left out. */
+/** Business details search engines read (name, place, contact, what the business offers). Placeholder values are left out. */
 function structuredData(site: SiteData) {
   const c = site.contact;
   const real = (v?: string) => (v && !v.includes('[') ? v : undefined);
@@ -13,16 +14,18 @@ function structuredData(site: SiteData) {
   return {
     '@context': 'https://schema.org',
     '@type': ['Organization', 'LocalBusiness'],
-    name: 'DaMarios Garment and Skill Training Center',
-    alternateName: 'ዳማሪዮስ ጋርመንት እና የክህሎት ማሠልጠኛ ማዕከል',
+    name: BRAND.name,
+    alternateName: [BRAND.nameAm, 'Damarios Apparel Hub', 'DaMarios'],
+    slogan: 'Garment Production · Skill Training · Global Placement',
     url: SITE_URL,
-    logo: `${SITE_URL}/brand/logo-full.png`,
+    logo: `${SITE_URL}/brand/logo-mark.png`,
     image: `${SITE_URL}/images/damarios-building.jpg`,
-    description: 'Ethiopian handwoven garments and spices for local and international markets, and skill training in fashion design, culinary arts and beautification.',
-    founder: { '@type': 'Person', name: 'Dr. Senait Mario' },
+    description: 'Ethical garment production from Ethiopian handwoven fabric for local and international markets, skill training in fashion design, culinary arts and beautification, and global job placement for skilled graduates.',
+    founder: { '@type': 'Person', name: BRAND.founder },
+    knowsAbout: ['Garment production', 'Ethiopian handweaving', 'Fashion design training', 'Culinary training', 'Beauty training', 'Job placement'],
     address: { '@type': 'PostalAddress', addressLocality: 'Wolaita Sodo', addressRegion: 'South Ethiopia', addressCountry: 'ET', streetAddress: real(c?.address) },
     telephone: real(c?.phone),
-    email: real(c?.email),
+    email: real(c?.email) ?? BRAND.email,
     sameAs: sameAs.length ? sameAs : undefined,
     areaServed: ['Ethiopia', 'Worldwide'],
     knowsLanguage: ['en', 'am'],

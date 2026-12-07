@@ -20,26 +20,27 @@ const prisma = new PrismaClient();
 
 /** Website text for each section. Words between *stars* show in gold italics. */
 const CONTENT: Record<string, [string, string]> = {
-  hero: ['Heritage we *weave*. Skills we *pass on*.', 'DaMarios produces garments and spices for local and international markets, and trains the next generation in fashion design, culinary arts and beautification.'],
-  about: ['Ethiopian weaving, *made modern*.', 'Ethiopia has a rich weaving heritage and a great potential that is still largely untapped. DaMarios was founded to take this beautiful, overlooked handcraft to a higher level by blending it with modern design. Working with the natural talent and skill of local weavers, we make quality products that meet today’s fashion, and our training center passes these skills on to the next generation. Our work keeps our cultural heritage alive, creates better jobs and income for our artisans, and carries Ethiopia’s name onto the international stage.'],
+  hero: ['Heritage we *weave*. Skills we *pass on*.', 'Damario’s Apparel Hub makes quality garments for local and international markets, trains young people in fashion design, culinary arts and beautification, and connects skilled graduates with jobs in Ethiopia and abroad.'],
+  about: ['Ethiopian weaving, *made modern*.', 'Ethiopia has a rich weaving heritage and a great potential that is still largely untapped. Damario’s Apparel Hub was founded to take this beautiful, overlooked handcraft to a higher level by blending it with modern design. Working with the natural talent and skill of local weavers, we make quality products that meet today’s fashion, and our training center passes these skills on to the next generation. Our work keeps our cultural heritage alive, creates better jobs and income for our artisans, and carries Ethiopia’s name onto the international stage.'],
   vision: ['From the loom *to the world*.', 'Our vision is to transform Ethiopia’s under-valued weaving sector into a modern, high-quality creative industry that is ready for the international market.'],
   production: ['Made in Wolaita Sodo, *for the world*.', 'Two production lines under one roof: garments and Ethiopian spices, for local customers and international buyers.'],
   garments: ['Garments for local & international markets', 'Ethiopian handwoven fabric and Wolaita dinguza, made into modern garments for local, international and diaspora customers. Quality checked at every step, with capacity for bulk and export orders.'],
   spices: ['Ethiopian spices, cleaned, ground & packed', '[Which spices, how they are sourced and processed.] Packed in retail and wholesale sizes for shops, restaurants and export.'],
-  enquiry: ['Buy from *DaMarios*.', 'Shops, restaurants, distributors, international buyers and the Ethiopian diaspora: tell us what you need and we will send a quotation.'],
+  enquiry: ['Buy from *Damario’s*.', 'Shops, restaurants, distributors, international buyers and the Ethiopian diaspora: tell us what you need and we will send a quotation.'],
   training: ['Learn a skill. *Build a future.*', 'Hands-on training by working professionals, in real workshops, with a certificate at the end.'],
   'dept-fashion': ['Fashion design', 'From drawing and pattern making to cutting, sewing and finishing. Students practise in our own garment workshop.'],
   'dept-culinary': ['Culinary arts', 'Ethiopian and international cooking, baking and kitchen hygiene, with practice in a real training kitchen.'],
   'dept-beauty': ['Beautification', 'Professional makeup, bridal looks, hair cutting, braiding and styling, plus how to run your own salon.'],
   admissions: ['Apply in *four steps*.', 'Next intake: [Date]. Registration fee: ETB [·], payable by Telebirr, CBE Birr or cash.'],
-  gallery: ['Inside *DaMarios*.', ''],
+  placement: ['From skills *to careers*.', 'We connect our trained, certified graduates with employers in Ethiopia and abroad: garment factories, hotels, restaurants and salons get skilled, job-ready people, and young people get real work and a future.'],
+  gallery: ['Inside *Damario’s*.', ''],
   news: ['Stories from *the center*.', ''],
-  contact: ['Visit *DaMarios*.', ''],
+  contact: ['Visit *Damario’s*.', ''],
 };
 
 /** The same sections in Amharic. Sections left out here show in English. */
 const CONTENT_AM: Record<string, [string, string]> = {
-  hero: ['ቅርሳችንን *እንሸምናለን*። ክህሎትን *እናስተላልፋለን*።', 'ዳማሪዮስ ለአገር ውስጥ እና ለዓለም አቀፍ ገበያ አልባሳትና ቅመማ ቅመም ያመርታል፤ እንዲሁም ቀጣዩን ትውልድ በፋሽን ዲዛይን፣ በምግብ ዝግጅት እና በውበት ሙያ ያሠለጥናል።'],
+  hero: ['ቅርሳችንን *እንሸምናለን*። ክህሎትን *እናስተላልፋለን*።', 'ዳማሪዮስ አፓረል ሀብ ለአገር ውስጥ እና ለዓለም አቀፍ ገበያ ጥራት ያላቸው አልባሳትን ያመርታል፣ ወጣቶችን በፋሽን ዲዛይን፣ በምግብ ዝግጅት እና በውበት ሙያ ያሠለጥናል፣ እንዲሁም የሠለጠኑ ምሩቃንን በኢትዮጵያ እና በውጭ አገር ካሉ ሥራዎች ጋር ያገናኛል።'],
   about: ['ስለ ዳማሪዮስ', 'ኢትዮጵያ በሽመና ጥበብ እጅግ የበለፀገ ታሪክ እና በብዙዎች ዘንድ ያልተነካ ትልቅ እምቅ ሀብት አላት። የእኛ አላማ ይህንን ብዙ ትኩረት ያልተሰጠውን፣ ነገር ግን እጅግ ውብ የሆነውን የእጅ ጥበብ ስራ ከዘመናዊ የዲዛይን ጥበብ ጋር በማዋሃድ ወደ ላቀ ደረጃ ማሳደግ ነው። የአገር ውስጥ ሸማኞችን የተፈጥሮ ታለንት እና ክህሎት በመጠቀም፣ ጥራቱን የጠበቀና የወቅቱን የፋሽን ፍላጎት የሚያሟላ ምርት ለገበያ እናቀርባለን። ይህ ስራ የባህል እሴታችንን ጠብቆ ማቆየት ብቻ ሳይሆን፣ ለባለሙያዎቻችን የተሻለ የስራ እድል እና ገቢ የሚፈጥር፣ እንዲሁም የሀገራችንን ስም በአለም አቀፍ መድረክ የሚያስጠራ የፈጠራ ስራ ነው።'],
   vision: ['ራዕያችን', 'ራዕያችን በኢትዮጵያ በዝቅተኛ ደረጃ የሚታየውን የሽመና ዘርፍ ወደ ዘመናዊ፣ ከፍተኛ ጥራት ያለው እና ለአለም አቀፍ ገበያ የሚመጥን የፈጠራ ኢንዱስትሪ መለወጥ ነው።'],
   production: ['በወላይታ ሶዶ የተመረተ፣ *ለዓለም*።', 'በአንድ ጣሪያ ሥር ሁለት የምርት ዘርፎች፦ አልባሳት እና የኢትዮጵያ ቅመማ ቅመም፤ ለአገር ውስጥ ደንበኞች እና ለዓለም አቀፍ ገዢዎች።'],
@@ -51,6 +52,7 @@ const CONTENT_AM: Record<string, [string, string]> = {
   'dept-culinary': ['የምግብ ዝግጅት', 'የኢትዮጵያ እና የዓለም አቀፍ ምግብ ዝግጅት፣ ዳቦና ኬክ ጋገራ እና የኩሽና ንጽሕና፤ በእውነተኛ የስልጠና ኩሽና ውስጥ በተግባር።'],
   'dept-beauty': ['የውበት ሙያ', 'ፕሮፌሽናል ሜካፕ፣ የሙሽራ ውበት፣ የፀጉር ቁርጥ፣ ሹሩባ እና አሠራር፤ እንዲሁም የራስዎን የውበት ሳሎን እንዴት እንደሚያስተዳድሩ።'],
   admissions: ['በ*አራት ደረጃዎች* ያመልክቱ።', 'ቀጣይ ምዝገባ፦ [ቀን]። የምዝገባ ክፍያ፦ ብር [·]፤ በቴሌብር፣ በሲቢኢ ብር ወይም በጥሬ ገንዘብ መክፈል ይቻላል።'],
+  placement: ['ከክህሎት *ወደ ሥራ*።', 'የሠለጠኑ እና የተረጋገጡ ምሩቃኖቻችንን በኢትዮጵያ እና በውጭ አገር ካሉ ቀጣሪዎች ጋር እናገናኛለን፦ የልብስ ፋብሪካዎች፣ ሆቴሎች፣ ምግብ ቤቶች እና የውበት ሳሎኖች ብቁ ባለሙያዎችን ያገኛሉ፤ ወጣቶችም እውነተኛ ሥራ እና የወደፊት ተስፋ ያገኛሉ።'],
   gallery: ['ዳማሪዮስ *ከውስጥ*።', ''],
   news: ['ከ*ማዕከላችን* የተገኙ ታሪኮች።', ''],
   contact: ['*ዳማሪዮስን* ይጎብኙ።', ''],
@@ -79,11 +81,11 @@ async function base() {
   const settings: Record<string, unknown> = {
     openingDate: '2027-01-15',
     contact: {
-      phone: '+251 [sales phone]', trainingPhone: '+251 [training phone]', whatsapp: '', email: 'info@damariosgarment.com', telegram: '@[damarios]',
+      phone: '+251 [sales phone]', trainingPhone: '+251 [training phone]', whatsapp: '', email: 'info@damariosapparelhub.com', telegram: '@[damarios]',
       address: '[Kebele / landmark], Wolaita Sodo, Ethiopia', hours: 'Mon–Sat · 8:00–18:00',
       instagram: '', tiktok: '', facebook: '', youtube: '', mapUrl: '',
     },
-    business: { name: 'DaMarios Garment and Skill Training Center', nameAm: 'ዳማሪዮስ ጋርመንት እና የክህሎት ማሠልጠኛ ማዕከል', tin: '', licence: '', startTime: '08:00', workingDays: 'Monday – Saturday' },
+    business: { name: 'Damario’s Apparel Hub', nameAm: 'ዳማሪዮስ አፓረል ሀብ', tin: '', licence: '', startTime: '08:00', workingDays: 'Monday – Saturday' },
     // Confirm these with the company's accountant. Tax brackets are left empty on purpose.
     payroll: { pensionEmployee: 7, pensionEmployer: 11, overtimeMultiplier: 1.5, brackets: [] },
     calendar: { main: 'ethiopian', showGregorian: true, adminLanguage: 'en' },
@@ -194,7 +196,7 @@ async function sample() {
     { name: 'Buttons & zippers', category: 'TRIMS', unit: 'pcs', quantity: 2500, minLevel: 1000 },
     { name: 'Dried red chilli (raw)', category: 'RAW_SPICE', unit: 'kg', quantity: 60, minLevel: 150, supplierId: farm.id },
     { name: 'Berbere, 500 g packs', category: 'PACKED_SPICE', unit: 'packs', quantity: 340, minLevel: 200 },
-    { name: 'Spice pouches with DaMarios label', category: 'PACKAGING', unit: 'pcs', quantity: 1500, minLevel: 1000 },
+    { name: 'Spice pouches with Damario’s label', category: 'PACKAGING', unit: 'pcs', quantity: 1500, minLevel: 1000 },
     { name: 'Training fabric & notions', category: 'TRAINING_SUPPLIES', unit: 'sets', quantity: 25, minLevel: 20 },
   ] });
 

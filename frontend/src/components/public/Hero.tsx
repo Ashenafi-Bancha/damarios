@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { useBlock, useSite } from './SiteContext';
+import { BRAND, brandLine } from '@/lib/brand';
 
 const Hero3D = dynamic(() => import('./Hero3D'), { ssr: false });
 
@@ -57,13 +58,13 @@ export default function Hero() {
               <span className="flex min-w-0 flex-col">
                 {am ? (
                   <>
-                    <span className="font-ethiopic text-[30px] font-medium leading-none text-white md:text-[44px]">ዳማሪዮስ</span>
-                    <span className="mt-2 text-[14px] font-semibold leading-snug tracking-[.04em] text-gold md:text-[17px]">ጋርመንት እና የክህሎት ማሠልጠኛ ማዕከል</span>
+                    <span className="font-ethiopic text-[30px] font-medium leading-none text-white md:text-[44px]">{BRAND.nameAm}</span>
+                    <span className="mt-2.5 text-[13px] font-semibold leading-snug tracking-[.04em] text-gold md:text-[16px]">{brandLine(true)}</span>
                   </>
                 ) : (
                   <>
-                    <span className="font-display text-[28px] font-bold uppercase leading-none tracking-[.14em] text-white md:text-[42px]">DaMarios</span>
-                    <span className="mt-1.5 text-[11px] font-semibold uppercase leading-snug tracking-[.22em] text-gold md:mt-2 md:text-[13px] md:tracking-[.3em]">Garment &amp; Skill Training Center</span>
+                    <span className="font-serif text-[30px] font-semibold leading-none tracking-[.06em] text-white sm:text-[38px] md:text-[48px]">{BRAND.nameCaps}</span>
+                    <span className="mt-2.5 text-[10.5px] font-semibold uppercase leading-snug tracking-[.2em] text-gold md:text-[12.5px] md:tracking-[.28em]">{brandLine()}</span>
                   </>
                 )}
               </span>
@@ -89,26 +90,35 @@ export default function Hero() {
             <div className="flex flex-wrap gap-3">
               <a href="#production" className="btn btn-gold">{t.ourProduction}</a>
               <a href="#training" className="btn btn-ghost">{t.training}</a>
+              <a href="#placement" className="btn btn-ghost">{tx('Global placement', 'ዓለም አቀፍ የሥራ ምደባ')}</a>
             </div>
           </div>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-3">
           <a href="#production" className={'group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-[10px] p-7 text-white transition-transform duration-300 hover:-translate-y-1 md:min-h-[340px] md:p-8 ' + fade(0.75).className} style={fade(0.75).style}>
             <Image src="/images/hero-production.jpg" alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
             <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/10" />
             <span className="relative text-xs font-semibold tracking-widest2 text-gold">01 · {am ? t.production : t.production.toUpperCase()}</span>
-            <span className="relative mb-3 mt-2.5 font-serif text-[40px] leading-none md:text-[46px]">{tx('Garments & spices', 'አልባሳት እና ቅመማ ቅመም')}</span>
-            <span className="relative max-w-[440px] leading-relaxed text-muted-mist">{tx('Made in Wolaita Sodo for local and international markets.', 'በወላይታ ሶዶ ለአገር ውስጥ እና ለዓለም አቀፍ ገበያ የሚመረቱ።')}</span>
+            <span className="relative mb-3 mt-2.5 font-serif text-[38px] leading-none md:text-[42px]">{tx('Garment production', 'የአልባሳት ምርት')}</span>
+            <span className="relative max-w-[440px] leading-relaxed text-muted-mist">{tx('Ethically made in Wolaita Sodo for local and international markets.', 'በወላይታ ሶዶ በሥነ ምግባር ለአገር ውስጥ እና ለዓለም አቀፍ ገበያ የሚመረቱ።')}</span>
             <span className="relative mt-5 inline-flex items-center gap-2.5 font-semibold">{t.ourProduction} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
           </a>
           <a href="#training" className={'group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-[10px] p-7 text-white transition-transform duration-300 hover:-translate-y-1 md:min-h-[340px] md:p-8 ' + fade(0.85).className} style={fade(0.85).style}>
             <Image src="/images/hero-training.jpg" alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
             <span className="absolute inset-0 bg-gradient-to-t from-[#003F87] via-teal/70 to-teal/20" />
             <span className="relative text-xs font-semibold tracking-widest2 text-gold">02 · {am ? t.training : t.training.toUpperCase()}</span>
-            <span className="relative mb-3 mt-2.5 font-serif text-[40px] leading-none md:text-[46px]">{tx('Learn a skill for life', 'ለሕይወት የሚሆን ክህሎት ይማሩ')}</span>
+            <span className="relative mb-3 mt-2.5 font-serif text-[38px] leading-none md:text-[42px]">{tx('Skill training', 'የክህሎት ስልጠና')}</span>
             <span className="relative max-w-[440px] leading-relaxed text-[#D6E4F5]">{tx('Fashion design · Culinary arts · Beautification (makeup & hairdressing)', 'ፋሽን ዲዛይን · የምግብ ዝግጅት · የውበት ሙያ (ሜካፕ እና የፀጉር ሥራ)')}</span>
             <span className="relative mt-5 inline-flex items-center gap-2.5 font-semibold">{t.seeCourses} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+          </a>
+          <a href="#placement" className={'group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-[10px] p-7 text-white transition-transform duration-300 hover:-translate-y-1 md:min-h-[340px] md:p-8 ' + fade(0.95).className} style={fade(0.95).style}>
+            <Image src="/images/news-graduation.jpg" alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+            <span className="absolute inset-0 bg-gradient-to-t from-ink-deep via-ink/70 to-ink/15" />
+            <span className="relative text-xs font-semibold tracking-widest2 text-gold">03 · {tx('GLOBAL PLACEMENT', 'ዓለም አቀፍ የሥራ ምደባ')}</span>
+            <span className="relative mb-3 mt-2.5 font-serif text-[38px] leading-none md:text-[42px]">{tx('From skills to careers', 'ከክህሎት ወደ ሥራ')}</span>
+            <span className="relative max-w-[440px] leading-relaxed text-muted-mist">{tx('We connect skilled graduates with employers in Ethiopia and abroad.', 'የሠለጠኑ ምሩቃንን በኢትዮጵያ እና በውጭ አገር ካሉ ቀጣሪዎች ጋር እናገናኛለን።')}</span>
+            <span className="relative mt-5 inline-flex items-center gap-2.5 font-semibold">{tx('How placement works', 'የሥራ ምደባ እንዴት ይሠራል')} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
           </a>
         </div>
       </div>

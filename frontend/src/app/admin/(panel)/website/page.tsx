@@ -9,11 +9,11 @@ import { ErrorNote, Loading, PageHeader, Pill, Tabs, useAction, useApi } from '@
 import ResourceManager from '@/components/admin/ResourceManager';
 
 const SECTIONS: { id: string; name: string }[] = [
-  { id: 'hero', name: 'Home (hero)' }, { id: 'about', name: 'About DaMarios' }, { id: 'vision', name: 'Vision (weaving)' },
+  { id: 'hero', name: 'Home (hero)' }, { id: 'about', name: 'About' }, { id: 'vision', name: 'Vision (weaving)' },
   { id: 'production', name: 'Production (intro)' }, { id: 'garments', name: 'Garment production' }, { id: 'spices', name: 'Spice production' },
   { id: 'enquiry', name: 'Wholesale & export' },
   { id: 'training', name: 'Training center (intro)' }, { id: 'dept-fashion', name: 'Fashion design' }, { id: 'dept-culinary', name: 'Culinary arts' },
-  { id: 'dept-beauty', name: 'Beautification' }, { id: 'admissions', name: 'Admissions' },
+  { id: 'dept-beauty', name: 'Beautification' }, { id: 'admissions', name: 'Admissions' }, { id: 'placement', name: 'Global placement' },
   { id: 'gallery', name: 'Gallery' }, { id: 'news', name: 'News & graduates' }, { id: 'contact', name: 'Contact' },
 ];
 const LANGS = [{ id: 'en', name: 'English' }, { id: 'am', name: 'አማርኛ' }];

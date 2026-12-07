@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import BrandLogo from '@/components/BrandLogo';
 import { usePathname, useRouter } from 'next/navigation';
 import clsx from 'clsx';
 import {
@@ -84,7 +84,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       <div className="flex items-center justify-between px-1.5">
         <Link href="/admin" className="flex items-center gap-2.5">
           <span className="flex flex-col gap-1">
-            <Image src="/brand/logo-compact-white.png" alt="DaMarios" width={1200} height={301} className="h-8 w-auto" />
+            <BrandLogo tone="dark" size="sm" short />
             <span className="text-xs">Admin panel</span>
           </span>
         </Link>

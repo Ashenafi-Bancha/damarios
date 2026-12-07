@@ -1,4 +1,4 @@
-// DaMarios Garment and Skill Training Center: database schema
+// Damario's Apparel Hub (garment production, skill training, global placement): database schema
 generator client {
   provider = "prisma-client-js"
 }
@@ -158,6 +158,8 @@ enum OrderType {
   PRODUCTION
   WHOLESALE
   EXPORT
+  /// An employer asking to hire skilled graduates (Global Placement). Stays a website request; never an order.
+  PLACEMENT
 }
 
 enum RequestStatus {

@@ -19,7 +19,8 @@ const STAGE_LABEL: Record<OrderStage, string> = {
 
 const orderSchema = z.object({
   customerId: nullableId,
-  type: z.nativeEnum(OrderType).default('CUSTOM_DESIGN'),
+  // Placement enquiries are employer requests, not garment orders.
+  type: z.nativeEnum(OrderType).refine((t) => t !== 'PLACEMENT', 'is not an order type').default('CUSTOM_DESIGN'),
   title: text(2, 160),
   quantity: int(1, 10_000_000).default(1),
   total: money.default(0),
@@ -143,6 +144,7 @@ requests.patch('/:id', guard, ah(async (req, res) => {
 requests.post('/:id/convert', guard, ah(async (req, res) => {
   const extra = z.object({ customerType: z.nativeEnum(CustomerType).optional() }).parse(req.body ?? {});
   const reqRow = await prisma.request.findUniqueOrThrow({ where: { id: req.params.id } });
+  if (reqRow.type === 'PLACEMENT') throw new HttpError(400, 'A placement enquiry is handled by contacting the employer, not as an order');
   if (reqRow.orderId) return res.json(await prisma.order.findUnique({ where: { id: reqRow.orderId } }));
 
   const order = await withNextCode(ORDER_CODE, (code) => prisma.$transaction(async (tx) => {

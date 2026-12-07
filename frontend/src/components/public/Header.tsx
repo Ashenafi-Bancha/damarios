@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import Image from 'next/image';
+import BrandLogo from '@/components/BrandLogo';
 import clsx from 'clsx';
 import { Menu, X } from 'lucide-react';
 import { useSite } from './SiteContext';
@@ -31,7 +31,7 @@ function LangSwitch({ dark = false, className = '' }: { dark?: boolean; classNam
 }
 
 export default function Header() {
-  const { t, tx, site } = useSite();
+  const { t, tx, site, lang } = useSite();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -51,6 +51,7 @@ export default function Header() {
     { href: '#about', name: t.about },
     { href: '#production', name: t.production },
     { href: '#training', name: t.training },
+    { href: '#placement', name: tx('Placement', 'የሥራ ምደባ') },
     { href: '#gallery', name: t.gallery },
     { href: '#news', name: t.news },
     // Shown only while at least one job is open.
@@ -64,10 +65,9 @@ export default function Header() {
     <>
       <header className={clsx('sticky top-0 z-40 border-b transition-all duration-300', scrolled ? 'border-ivory-line bg-ivory/85 backdrop-blur-md' : 'border-ivory-line bg-ivory')}>
         <div className={clsx('wrap flex items-center justify-between gap-5 transition-all duration-300', scrolled ? 'min-h-[68px]' : 'min-h-[86px]')}>
-          <a href="#top" aria-label={tx('DaMarios home', 'ዳማሪዮስ መነሻ')} className="flex items-center gap-3.5 text-ink">
-            {/* The compact logo (mark + DAMARIOS) on every screen size: the full name is shown in the hero just below. */}
-            <Image src="/brand/logo-compact.png" alt="DaMarios Garment and Skill Training Center" width={1200} height={301} priority
-              className={clsx('w-auto transition-all duration-300', scrolled ? 'h-8 sm:h-9' : 'h-9 sm:h-11')} />
+          <a href="#top" aria-label={tx('Damario’s Apparel Hub home', 'ዳማሪዮስ አፓረል ሀብ መነሻ')} className="flex items-center text-ink">
+            {/* The short logo (mark + DAMARIO'S / APPAREL HUB): the full name and brand line are in the hero just below. */}
+            <BrandLogo size="sm" short am={lang === 'am'} className={clsx('transition-transform duration-300', scrolled && 'scale-95')} />
           </a>
           <nav aria-label={tx('Main', 'ዋና ማውጫ')} className="hidden items-center gap-6 xl:flex">
             {links.map((l) => (
@@ -95,7 +95,7 @@ export default function Header() {
             initial={{ clipPath: 'circle(0% at 95% 5%)' }} animate={{ clipPath: 'circle(150% at 95% 5%)' }} exit={{ clipPath: 'circle(0% at 95% 5%)' }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
             <div className="wrap flex min-h-[86px] items-center justify-between">
-              <Image src="/brand/logo-compact-white.png" alt="DaMarios Garment and Skill Training Center" width={1200} height={301} className="h-9 w-auto" />
+              <BrandLogo size="sm" short tone="dark" am={lang === 'am'} />
               <button type="button" onClick={() => setOpen(false)} aria-label={tx('Close menu', 'ማውጫውን ዝጋ')} className="flex h-12 w-12 items-center justify-center rounded-full border border-white/40">
                 <X className="h-5 w-5" strokeWidth={1.6} />
               </button>

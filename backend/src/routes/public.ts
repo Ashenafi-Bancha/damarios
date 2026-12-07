@@ -16,7 +16,7 @@ const uploadPath = z.string().max(300).refine(isUploadedImageUrl, 'Invalid attac
 const optionalText = (max: number) => text0(max);
 
 /** Order types the website's forms can send (the rest are only created by staff). */
-const PUBLIC_ORDER_TYPES = ['WHOLESALE', 'EXPORT', 'CUSTOM_DESIGN', 'BESPOKE', 'CULTURAL', 'PRODUCTION'] as const;
+const PUBLIC_ORDER_TYPES = ['WHOLESALE', 'EXPORT', 'CUSTOM_DESIGN', 'BESPOKE', 'CULTURAL', 'PRODUCTION', 'PLACEMENT'] as const;
 
 /**
  * Spam bots fill in every field, including "website", which people never see (it is hidden on the page).
@@ -72,7 +72,9 @@ r.post('/requests', formLimiter, ah(async (req, res) => {
   const { website: _hp, ...data } = requestSchema.parse(req.body);
   const created = await prisma.request.create({ data: { ...data, phone: data.phone ?? '' } });
   const who = data.company ? `${data.company} (${data.name})` : data.name;
-  notifyTelegram('newRequest', `New ${data.type.replace(/_/g, ' ').toLowerCase()} request from ${who}${data.country ? `, ${data.country}` : ''}.`);
+  notifyTelegram('newRequest', data.type === 'PLACEMENT'
+    ? `New placement enquiry: ${who}${data.country ? `, ${data.country}` : ''} wants to hire ${data.quantity || 'skilled'} ${data.product || 'graduates'}.`
+    : `New ${data.type.replace(/_/g, ' ').toLowerCase()} request from ${who}${data.country ? `, ${data.country}` : ''}.`);
   res.status(201).json({ id: created.id });
 }));
 

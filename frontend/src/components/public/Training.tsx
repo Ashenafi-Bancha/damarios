@@ -33,7 +33,7 @@ export function Training() {
     <section id="training" className="section">
       <div className="wrap">
         <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-5">
-          <div><p className="eyebrow text-teal">02 · {tx('Skill training center', 'የክህሎት ማሠልጠኛ ማዕከል')}</p><Headline text={block.headline} /></div>
+          <div><p className="eyebrow text-teal">02 · {tx('Skill training', 'የክህሎት ስልጠና')}</p><Headline text={block.headline} /></div>
           <p className="lead max-w-[440px] text-muted">{block.body}</p>
         </Reveal>
 

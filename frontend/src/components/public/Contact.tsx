@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import BrandLogo from '@/components/BrandLogo';
+import { BRAND } from '@/lib/brand';
 import { useBlock, useSite } from './SiteContext';
 import { Headline } from './Sections';
 import Reveal from './Reveal';
@@ -23,7 +24,7 @@ export function Contact() {
     [tx('ADDRESS', 'አድራሻ'), c.address],
     [tx('HOURS', 'የሥራ ሰዓት'), c.hours],
     [tx('PRODUCTION & SALES', 'ምርት እና ሽያጭ'), <a key="p" href={telUrl(c.phone)} className="hover:text-teal">{c.phone}</a>],
-    [tx('TRAINING CENTER', 'ማሠልጠኛ ማዕከል'), <a key="tp" href={telUrl(c.trainingPhone || c.phone)} className="hover:text-teal">{c.trainingPhone || c.phone}</a>],
+    [tx('SKILL TRAINING', 'የክህሎት ስልጠና'), <a key="tp" href={telUrl(c.trainingPhone || c.phone)} className="hover:text-teal">{c.trainingPhone || c.phone}</a>],
     [tx('EMAIL', 'ኢሜይል'), <a key="e" href={`mailto:${c.email}`} className="hover:text-teal">{c.email}</a>],
     [tx('TELEGRAM', 'ቴሌግራም'), <a key="t" href={tgUrl(c.telegram)} className="hover:text-teal">{c.telegram}</a>],
     ...(wa ? [[tx('WHATSAPP', 'ዋትስአፕ'), <a key="w" href={wa} target="_blank" rel="noopener noreferrer" className="hover:text-teal">{c.whatsapp}</a>] as [string, React.ReactNode]] : []),
@@ -59,7 +60,7 @@ export function Contact() {
         <Reveal delay={0.1} className="flex min-w-0 flex-[1.2_1_460px] flex-col gap-4">
           {/* The DaMarios building, so visitors recognise it when they arrive. The map shows below it once its embed link is set in Settings. */}
           <figure className="relative m-0 overflow-hidden rounded-lg">
-            <Photo src="/images/damarios-building.jpg" label={tx('The DaMarios building in Wolaita Sodo, with flower beds along the front', 'በወላይታ ሶዶ የሚገኘው የዳማሪዮስ ሕንፃ፣ ከፊት ለፊቱ የአበባ ቦታዎች ያሉት')}
+            <Photo src="/images/damarios-building.jpg" label={tx('The Damario’s Apparel Hub building in Wolaita Sodo, with flower beds along the front', 'በወላይታ ሶዶ የሚገኘው የዳማሪዮስ ሕንፃ፣ ከፊት ለፊቱ የአበባ ቦታዎች ያሉት')}
               sizes="(min-width: 1024px) 55vw, 100vw" position="50% 45%" className="h-[420px] md:h-[540px]" />
             <figcaption className="absolute bottom-4 left-4 right-4 rounded-lg bg-ink/85 p-4 text-white backdrop-blur-sm md:bottom-6 md:left-6 md:right-auto md:max-w-[340px] md:p-5">
               <span className="block text-[11px] font-semibold tracking-[.2em] text-gold">{tx('OUR CENTER · WOLAITA SODO', 'ማዕከላችን · ወላይታ ሶዶ')}</span>
@@ -67,7 +68,7 @@ export function Contact() {
             </figcaption>
           </figure>
           {c.mapUrl?.startsWith('https://www.google.com/maps/embed') && (
-            <iframe title={tx('Map to DaMarios', 'ወደ ዳማሪዮስ የሚወስድ ካርታ')} src={c.mapUrl} className="h-[260px] w-full rounded-lg border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            <iframe title={tx('Map to Damario’s Apparel Hub', 'ወደ ዳማሪዮስ የሚወስድ ካርታ')} src={c.mapUrl} className="h-[260px] w-full rounded-lg border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
           )}
         </Reveal>
       </div>
@@ -102,7 +103,8 @@ export function Footer() {
   const cols: [string, [string, string][]][] = [
     [tx('Production', 'ምርት'), [[tx('Garments', 'አልባሳት'), '#production'], [tx('Spices', 'ቅመማ ቅመም'), '#production'], [tx('Wholesale & export', 'ጅምላ እና ኤክስፖርት'), '#enquiry']]],
     [tx('Training', 'ስልጠና'), [[tx('Fashion design', 'ፋሽን ዲዛይን'), '#training'], [tx('Culinary arts', 'የምግብ ዝግጅት'), '#training'], [tx('Beautification', 'የውበት ሙያ'), '#training'], [tx('Apply', 'ያመልክቱ'), '#apply']]],
-    [tx('DaMarios', 'ዳማሪዮስ'), [[tx('About', 'ስለ እኛ'), '#about'], [tx('Gallery', 'የፎቶ ማዕከል'), '#gallery'], [tx('News', 'ዜና'), '#news'], ...(site.jobs.length ? [[tx('Careers', 'ሥራ'), '#careers'] as [string, string]] : []), [tx('Contact', 'ያግኙን'), '#contact']]],
+    [tx('Placement', 'የሥራ ምደባ'), [[tx('How it works', 'እንዴት ይሠራል'), '#placement'], [tx('For employers', 'ለቀጣሪዎች'), '#hire'], [tx('For graduates', 'ለምሩቃን'), '#apply']]],
+    [tx('Damario’s', 'ዳማሪዮስ'), [[tx('About', 'ስለ እኛ'), '#about'], [tx('Gallery', 'የፎቶ ማዕከል'), '#gallery'], [tx('News', 'ዜና'), '#news'], ...(site.jobs.length ? [[tx('Careers', 'ሥራ'), '#careers'] as [string, string]] : []), [tx('Contact', 'ያግኙን'), '#contact']]],
   ];
 
   return (
@@ -110,8 +112,8 @@ export function Footer() {
       <div className="wrap pb-7 pt-16 md:pt-[68px]">
         <div className="flex flex-wrap justify-between gap-10 border-b border-[#173A66] pb-12">
           <div className="flex max-w-[420px] flex-[1_1_320px] flex-col gap-3">
-            <Image src="/brand/logo-horizontal-white.png" alt="DaMarios Garment and Skill Training Center" width={1400} height={320} className="h-14 w-auto self-start" />
-            <span className="font-ethiopic text-[#E6EEF8]">ዳማሪዮስ ጋርመንት እና የክህሎት ማሠልጠኛ ማዕከል</span>
+            <BrandLogo tone="dark" size="md" className="self-start" />
+            <span className="mt-1 font-ethiopic text-[#E6EEF8]">{BRAND.nameAm}</span>
             <span>{tx('Wolaita Sodo, Ethiopia', 'ወላይታ ሶዶ፣ ኢትዮጵያ')}</span>
             <form onSubmit={join} className="relative mt-3 flex flex-col gap-2">
               <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-px w-px opacity-0" />
@@ -128,7 +130,7 @@ export function Footer() {
               {joined === 'err' && <p role="alert" className="text-sm text-[#F4A29A]">{joinError}</p>}
             </form>
           </div>
-          <div className="grid grid-cols-2 gap-8 text-[15px] sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-8 text-[15px] sm:grid-cols-4">
             {cols.map(([h, links]) => (
               <div key={h} className="flex flex-col gap-3">
                 <span className="font-semibold text-white">{h}</span>
@@ -138,7 +140,7 @@ export function Footer() {
           </div>
         </div>
         <div className="flex flex-wrap justify-between gap-3 pt-6 text-[13px]">
-          <span>© {new Date().getFullYear()} {tx('DaMarios Garment and Skill Training Center', 'ዳማሪዮስ ጋርመንት እና የክህሎት ማሠልጠኛ ማዕከል')}</span>
+          <span>© {new Date().getFullYear()} {tx(BRAND.name, BRAND.nameAm)}</span>
           <span className="flex flex-wrap gap-5">
             <a href="#top" className="hover:text-gold">{tx('Back to top ↑', 'ወደ ላይ ↑')}</a>
             <Link href="/admin" className="hover:text-gold">{tx('Staff login', 'የሠራተኞች መግቢያ')}</Link>

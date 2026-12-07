@@ -46,7 +46,7 @@ export function Collection() {
       <div className="wrap">
         <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-5">
           <div>
-            <p className="eyebrow text-teal">{tx('Designed & made at DaMarios', 'በዳማሪዮስ የተነደፈ እና የተሠራ')}</p>
+            <p className="eyebrow text-teal">{tx('Designed & made at Damario’s', 'በዳማሪዮስ የተነደፈ እና የተሠራ')}</p>
             <Headline text={tx('Our *collection*.', '*ስብስባችን*።')} />
             <p className="lead mt-4 text-muted">{tx('Garments designed in-house, from the first sketch to the finished piece: Wolaita dinguza and Ethiopian cultural patterns in modern cuts.', 'ከመጀመሪያው ንድፍ እስከ ተጠናቀቀው ልብስ በራሳችን የተነደፉ አልባሳት፦ የወላይታ ዲንጉዛ እና የኢትዮጵያ ባህላዊ ጥለቶች በዘመናዊ አቆራረጥ።')}</p>
           </div>

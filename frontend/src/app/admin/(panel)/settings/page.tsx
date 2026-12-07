@@ -83,7 +83,7 @@ export default function SettingsPage() {
                 <Text label="Training center phone" type="tel" value={get('trainingPhone')} onChange={(v) => set('trainingPhone', v)} placeholder="+251 9…" />
                 <Text label="WhatsApp number" type="tel" value={get('whatsapp')} onChange={(v) => set('whatsapp', v)} placeholder="+251 9…"
                   help="With the country code. Shows a WhatsApp button for customers abroad. Leave empty to hide it." />
-                <Text label="Email" type="email" value={get('email')} onChange={(v) => set('email', v)} placeholder="info@damariosgarment.com" />
+                <Text label="Email" type="email" value={get('email')} onChange={(v) => set('email', v)} placeholder="info@damariosapparelhub.com" />
                 <Text label="Telegram username" value={get('telegram')} onChange={(v) => set('telegram', v)} placeholder="@damarios" />
                 <Text label="Opening hours" value={get('hours')} onChange={(v) => set('hours', v)} />
                 <Text label="Address" value={get('address')} onChange={(v) => set('address', v)} className="sm:col-span-2" />

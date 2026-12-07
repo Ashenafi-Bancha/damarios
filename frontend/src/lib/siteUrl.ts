@@ -1,8 +1,8 @@
 /**
  * The public address of the website, used for search engines and link previews.
- * Production: https://damariosgarment.com (set NEXT_PUBLIC_SITE_URL to change it).
+ * Production: https://damariosapparelhub.com (set NEXT_PUBLIC_SITE_URL to change it).
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://damariosgarment.com').replace(/\/+$/, '');
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://damariosapparelhub.com').replace(/\/+$/, '');
 
 /**
  * Only the real website should appear in search results. Previews (Vercel demo, the temporary

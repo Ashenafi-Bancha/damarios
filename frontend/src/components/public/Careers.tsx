@@ -109,7 +109,7 @@ export function Careers() {
         <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-5">
           <div>
             <p className="eyebrow text-teal">{tx('Careers', 'ሥራ')}</p>
-            <Headline text={tx('Work with *DaMarios*.', 'ከ*ዳማሪዮስ* ጋር ይሥሩ።')} />
+            <Headline text={tx('Work at *Damario’s*.', 'በ*ዳማሪዮስ* ይሥሩ።')} />
           </div>
           <p className="lead max-w-[460px] text-muted">
             {tx('We are growing our production and training teams. See the open positions and apply in a few minutes.',

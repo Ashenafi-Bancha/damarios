@@ -1,8 +1,8 @@
-# DigitalOcean App Platform: the full DaMarios system.
+# DigitalOcean App Platform: the full Damario’s Apparel Hub system.
 #
-#   https://damariosgarment.com/            → web  (Next.js: public website + admin panel)
-#   https://damariosgarment.com/api/...     → api  (Express REST API)
-#   https://damariosgarment.com/uploads/... → api  (only used when photos are stored locally)
+#   https://damariosapparelhub.com/            → web  (Next.js: public website + admin panel)
+#   https://damariosapparelhub.com/api/...     → api  (Express REST API)
+#   https://damariosapparelhub.com/uploads/... → api  (only used when photos are stored locally)
 #   database: managed PostgreSQL cluster "damarios-db" (created first, see DEPLOY.md)
 #   photos:   DigitalOcean Spaces bucket "damarios-media" (created first, see DEPLOY.md)
 #
@@ -17,13 +17,13 @@ name: damarios
 region: fra # Frankfurt, the closest region to Ethiopia
 
 domains:
-  - domain: damariosgarment.com
+  - domain: damariosapparelhub.com
     type: PRIMARY
-    zone: damariosgarment.com # DNS hosted at DigitalOcean (GoDaddy nameservers point here)
+    zone: damariosapparelhub.com # DNS hosted at DigitalOcean (GoDaddy nameservers point here)
     minimum_tls_version: "1.2"
-  - domain: www.damariosgarment.com
+  - domain: www.damariosapparelhub.com
     type: ALIAS
-    zone: damariosgarment.com
+    zone: damariosapparelhub.com
     minimum_tls_version: "1.2"
 
 alerts:
@@ -91,7 +91,7 @@ services:
         value: ${db.DATABASE_URL}
       - key: FRONTEND_URL
         scope: RUN_TIME
-        value: https://damariosgarment.com,https://www.damariosgarment.com,${APP_URL}
+        value: https://damariosapparelhub.com,https://www.damariosapparelhub.com,${APP_URL}
       - key: JWT_SECRET # 64 random characters, e.g. from: openssl rand -hex 32
         scope: RUN_TIME
         type: SECRET
@@ -139,7 +139,7 @@ services:
       # The public address, for search engines and link previews.
       - key: NEXT_PUBLIC_SITE_URL
         scope: RUN_AND_BUILD_TIME
-        value: https://damariosgarment.com
+        value: https://damariosapparelhub.com
       # The website reads its content from the API over the app's private network.
       - key: BACKEND_URL
         scope: RUN_AND_BUILD_TIME

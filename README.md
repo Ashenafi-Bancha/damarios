@@ -1,6 +1,7 @@
-# DaMarios Garment and Skill Training Center · website and business system
+# Damario’s Apparel Hub · website and business system
 
-One system for **DaMarios Garment and Skill Training Center** (Wolaita Sodo, Ethiopia). Brand colors: blue and white.
+One system for **Damario’s Apparel Hub** (Wolaita Sodo, Ethiopia): **Garment Production · Skill Training · Global Placement**.
+Brand colors: blue and white. The name, Amharic name, brand line, domain and email are set in one place: `frontend/src/lib/brand.ts`.
 
 The business has two parts:
 
@@ -79,7 +80,7 @@ The website still shows sample content if the API is not running, so the design 
 ## Going live
 
 Production runs on **DigitalOcean App Platform** (website, API, managed PostgreSQL, Spaces for photos) with the
-domain **damariosgarment.com** from GoDaddy. Everything is described in [`.do/app.yaml`](.do/app.yaml), and
+domain **damariosapparelhub.com** from GoDaddy. Everything is described in [`.do/app.yaml`](.do/app.yaml), and
 [DEPLOY.md](DEPLOY.md) walks through it step by step. The Vercel preview (demo mode, no database) stays available.
 
 Still to do before launch:

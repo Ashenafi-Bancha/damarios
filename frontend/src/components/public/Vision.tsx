@@ -48,7 +48,7 @@ export function Vision() {
             <div className="relative mx-auto aspect-[506/590] w-full max-w-[440px] overflow-hidden rounded-lg">
               <Image src="/images/shimena-loom.jpg" alt={tx('Handwoven fabric with a pink pattern on a wooden loom', 'በእንጨት የሽመና መሣሪያ ላይ ሮዝ ጥለት ያለው የእጅ ሽመና ጨርቅ')} fill sizes="(min-width: 1024px) 440px, 90vw" className="object-cover" />
             </div>
-            <p className="mx-auto mt-3 max-w-[440px] text-sm text-muted-dark">{tx('On the loom: Ethiopian handweaving, the heart of the DaMarios collection.', 'በሽመና መሣሪያው ላይ፦ የዳማሪዮስ ስብስብ ልብ የሆነው የኢትዮጵያ የእጅ ሽመና።')}</p>
+            <p className="mx-auto mt-3 max-w-[440px] text-sm text-muted-dark">{tx('On the loom: Ethiopian handweaving, the heart of the Damario’s collection.', 'በሽመና መሣሪያው ላይ፦ የዳማሪዮስ ስብስብ ልብ የሆነው የኢትዮጵያ የእጅ ሽመና።')}</p>
           </Reveal>
         </div>
 

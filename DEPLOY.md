@@ -1,8 +1,8 @@
-# Putting DaMarios online
+# Putting Damario’s Apparel Hub online
 
 | | What | Where | Data saved? |
 |---|---|---|---|
-| **Production** | The full system: website, admin panel, API, database, photos | **DigitalOcean App Platform** + domain **damariosgarment.com** from **GoDaddy** | Yes |
+| **Production** | The full system: website, admin panel, API, database, photos | **DigitalOcean App Platform** + domain **damariosapparelhub.com** from **GoDaddy** | Yes |
 | **Preview** | Website + admin panel in demo mode, for showing the design | **Vercel**: https://damarios.vercel.app | No |
 
 Part A is the production setup. Part B is the Vercel preview.
@@ -14,7 +14,7 @@ Part A is the production setup. Part B is the Vercel preview.
 ## How it fits together
 
 ```
-                         damariosgarment.com  (GoDaddy registers it; DNS hosted at DigitalOcean)
+                         damariosapparelhub.com  (GoDaddy registers it; DNS hosted at DigitalOcean)
                                    │
                     DigitalOcean App Platform, app "damarios", Frankfurt
                     ┌──────────────┴───────────────┐
@@ -44,7 +44,7 @@ Part A is the production setup. Part B is the Vercel preview.
 | Managed PostgreSQL | Basic, 1 GB RAM, 10 GB disk, daily backups | $15 / month |
 | Spaces + CDN | 250 GB storage and 1 TB transfer included | $5 / month |
 | **Hosting total** | | **≈ $35 / month** |
-| Domain (GoDaddy) | damariosgarment.com | first year discounted, then ≈ $22–23 / year |
+| Domain (GoDaddy) | damariosapparelhub.com | first year discounted, then ≈ $22–23 / year |
 
 Team members are free on DigitalOcean.
 
@@ -62,8 +62,8 @@ Card details are only ever entered by the owner, on the official GoDaddy and Dig
 
 ## 1. GoDaddy: buy the domain (Dr. Senait)
 
-1. Go to https://www.godaddy.com and **Sign In → Create an account**, with the DaMarios email.
-2. Search **damariosgarment.com** → **Add to cart**.
+1. Go to https://www.godaddy.com and **Sign In → Create an account**, with the business email.
+2. Search **damariosapparelhub.com** → **Add to cart**.
 3. At checkout:
    - Choose **1 year** (or more), and keep **auto-renew on** so the name is never lost.
    - **Untick the extras** (email, website builder, hosting, "full domain protection" bundles). We don't need them.
@@ -75,13 +75,13 @@ Card details are only ever entered by the owner, on the official GoDaddy and Dig
 
 ## 2. DigitalOcean: account and team (Dr. Senait)
 
-1. Go to https://cloud.digitalocean.com/registrations/new and sign up with the DaMarios email.
+1. Go to https://cloud.digitalocean.com/registrations/new and sign up with the business email.
 2. Add the card under **Billing → Payment methods**. (DigitalOcean may ask for a small verification charge.)
-3. Name the team **DaMarios** (**Settings → Team → Edit**).
+3. Name the team **Damario’s Apparel Hub** (**Settings → Team → Edit**).
 4. Invite the developer: **Settings → Team → Invite Members**, enter Ashenafi's email, role **Member**.
    Members can create and manage everything; billing stays with the owner.
 
-Everything below is done by Ashenafi, signed in to the **DaMarios** team (team switcher, top left).
+Everything below is done by Ashenafi, signed in to the **Damario’s Apparel Hub** team (team switcher, top left).
 
 ## 3. Database: managed PostgreSQL
 
@@ -107,17 +107,17 @@ The app saves photos as `https://damarios-media.fra1.cdn.digitaloceanspaces.com/
 
 DigitalOcean hosts the DNS, so the app creates and renews its own records and HTTPS certificate.
 
-1. DigitalOcean: **Networking → Domains → Add Domain** → `damariosgarment.com` (team: DaMarios).
-2. GoDaddy (via delegate access): **My Products → damariosgarment.com → DNS → Nameservers → Change Nameservers →
+1. DigitalOcean: **Networking → Domains → Add Domain** → `damariosapparelhub.com` (team: Damario’s Apparel Hub).
+2. GoDaddy (via delegate access): **My Products → damariosapparelhub.com → DNS → Nameservers → Change Nameservers →
    I'll use my own nameservers**:
    ```
    ns1.digitalocean.com
    ns2.digitalocean.com
    ns3.digitalocean.com
    ```
-3. The change takes from a few minutes to a few hours. Check with `nslookup -type=NS damariosgarment.com`.
+3. The change takes from a few minutes to a few hours. Check with `nslookup -type=NS damariosapparelhub.com`.
 
-> Email for the domain later (e.g. info@damariosgarment.com with Zoho or Google Workspace): add its MX/TXT
+> Email for the domain later (e.g. info@damariosapparelhub.com with Zoho or Google Workspace): add its MX/TXT
 > records in DigitalOcean **Networking → Domains**, not at GoDaddy.
 
 ## 6. Create the app
@@ -129,7 +129,7 @@ DigitalOcean app on the **Ashenafi-Bancha/damarios** repository, then cancel the
 
 ```powershell
 winget install DigitalOcean.Doctl        # or: https://docs.digitalocean.com/reference/doctl/how-to/install/
-doctl auth init                          # paste a token: API → Tokens → Generate New Token (team DaMarios, full access)
+doctl auth init                          # paste a token: API → Tokens → Generate New Token (team Damario’s Apparel Hub, full access)
 cd C:\Users\Degu\Documents\da-marios
 doctl apps create --spec .do/app.yaml
 ```
@@ -159,18 +159,18 @@ The app answers at its own address, e.g. `https://damarios-xxxxx.ondigitalocean.
 ## 7. Domain and HTTPS
 
 Once the nameservers point to DigitalOcean (step 5), App Platform adds the records for
-`damariosgarment.com` and `www.damariosgarment.com` and issues the HTTPS certificates by itself.
+`damariosapparelhub.com` and `www.damariosapparelhub.com` and issues the HTTPS certificates by itself.
 **Apps → damarios → Settings → Domains** shows **Active** when done (you also get a `DOMAIN_LIVE`/`DOMAIN_FAILED` email).
 
 ## 8. Check everything
 
-- [ ] `https://damariosgarment.com/api/health` → `{"ok":true}` (API up, database reachable)
-- [ ] `https://damariosgarment.com` → the website, real content, no "Sample content" note
-- [ ] `https://damariosgarment.com/?lang=am` → the Amharic version
-- [ ] `https://damariosgarment.com/admin/login` → sign in with the owner email and password from step 6
+- [ ] `https://damariosapparelhub.com/api/health` → `{"ok":true}` (API up, database reachable)
+- [ ] `https://damariosapparelhub.com` → the website, real content, no "Sample content" note
+- [ ] `https://damariosapparelhub.com/?lang=am` → the Amharic version
+- [ ] `https://damariosapparelhub.com/admin/login` → sign in with the owner email and password from step 6
 - [ ] Admin → **Website** → upload a photo → it shows, with an address on `damarios-media.fra1.cdn.digitaloceanspaces.com`
 - [ ] Website → send a training application → it appears in Admin → **Training**
-- [ ] `https://www.damariosgarment.com` → also works
+- [ ] `https://www.damariosapparelhub.com` → also works
 
 ## 9. Hand-over to Dr. Senait
 
@@ -219,8 +219,8 @@ With the `SPACES_*` values empty, photos are saved in `backend/uploads/`.
 
 - **Ethiopian time** (`TZ=Africa/Addis_Ababa`) for the API, website and release job: cloud servers run on UTC, and
   attendance, "today" and Ethiopian months must follow local time.
-- **`NEXT_PUBLIC_SITE_URL`** = https://damariosgarment.com for search engines and link previews (sitemap, robots.txt,
-  share images). Every page names the main address as its official one, so search engines list damariosgarment.com
+- **`NEXT_PUBLIC_SITE_URL`** = https://damariosapparelhub.com for search engines and link previews (sitemap, robots.txt,
+  share images). Every page names the main address as its official one, so search engines list damariosapparelhub.com
   rather than the temporary `*.ondigitalocean.app` address. The Vercel preview is kept out of search results entirely.
 
 ---

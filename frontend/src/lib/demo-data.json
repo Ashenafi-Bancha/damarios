@@ -35,7 +35,7 @@
    "income30": 0,
    "expense30": 0,
    "students": 0,
-   "newApplications": 0
+   "newApplications": 1
   },
   "stages": [
    {
@@ -81,7 +81,7 @@
    "section": "about",
    "lang": "en",
    "headline": "Ethiopian weaving, *made modern*.",
-   "body": "Ethiopia has a rich weaving heritage and a great potential that is still largely untapped. DaMarios was founded to take this beautiful, overlooked handcraft to a higher level by blending it with modern design. Working with the natural talent and skill of local weavers, we make quality products that meet today’s fashion, and our training center passes these skills on to the next generation. Our work keeps our cultural heritage alive, creates better jobs and income for our artisans, and carries Ethiopia’s name onto the international stage.",
+   "body": "Ethiopia has a rich weaving heritage and a great potential that is still largely untapped. Damario’s Apparel Hub was founded to take this beautiful, overlooked handcraft to a higher level by blending it with modern design. Working with the natural talent and skill of local weavers, we make quality products that meet today’s fashion, and our training center passes these skills on to the next generation. Our work keeps our cultural heritage alive, creates better jobs and income for our artisans, and carries Ethiopia’s name onto the international stage.",
    "visible": true,
    "data": null
   },
@@ -98,7 +98,7 @@
    "id": "cmw9n3qom0012tpdk7t1cd1xs",
    "section": "contact",
    "lang": "en",
-   "headline": "Visit *DaMarios*.",
+   "headline": "Visit *Damario’s*.",
    "body": "",
    "visible": true,
    "data": null
@@ -134,7 +134,7 @@
    "id": "cmw9n3qnx000utpdk5jiu8wqt",
    "section": "enquiry",
    "lang": "en",
-   "headline": "Buy from *DaMarios*.",
+   "headline": "Buy from *Damario’s*.",
    "body": "Shops, restaurants, distributors, international buyers and the Ethiopian diaspora: tell us what you need and we will send a quotation.",
    "visible": true,
    "data": null
@@ -143,7 +143,7 @@
    "id": "cmw9n3qof0010tpdkq0733mt7",
    "section": "gallery",
    "lang": "en",
-   "headline": "Inside *DaMarios*.",
+   "headline": "Inside *Damario’s*.",
    "body": "",
    "visible": true,
    "data": null
@@ -162,7 +162,7 @@
    "section": "hero",
    "lang": "en",
    "headline": "Heritage we *weave*. Skills we *pass on*.",
-   "body": "DaMarios produces garments and spices for local and international markets, and trains the next generation in fashion design, culinary arts and beautification.",
+   "body": "Damario’s Apparel Hub makes quality garments for local and international markets, trains young people in fashion design, culinary arts and beautification, and connects skilled graduates with jobs in Ethiopia and abroad.",
    "visible": true,
    "data": null
   },
@@ -172,6 +172,15 @@
    "lang": "en",
    "headline": "Stories from *the center*.",
    "body": "",
+   "visible": true,
+   "data": null
+  },
+  {
+   "id": "cmxdmrr8d0000j12qkn0grjt4",
+   "section": "placement",
+   "lang": "en",
+   "headline": "From skills *to careers*.",
+   "body": "We connect our trained, certified graduates with employers in Ethiopia and abroad: garment factories, hotels, restaurants and salons get skilled, job-ready people, and young people get real work and a future.",
    "visible": true,
    "data": null
   },
@@ -299,7 +308,7 @@
    "section": "hero",
    "lang": "am",
    "headline": "ቅርሳችንን *እንሸምናለን*። ክህሎትን *እናስተላልፋለን*።",
-   "body": "ዳማሪዮስ ለአገር ውስጥ እና ለዓለም አቀፍ ገበያ አልባሳትና ቅመማ ቅመም ያመርታል፤ እንዲሁም ቀጣዩን ትውልድ በፋሽን ዲዛይን፣ በምግብ ዝግጅት እና በውበት ሙያ ያሠለጥናል።",
+   "body": "ዳማሪዮስ አፓረል ሀብ ለአገር ውስጥ እና ለዓለም አቀፍ ገበያ ጥራት ያላቸው አልባሳትን ያመርታል፣ ወጣቶችን በፋሽን ዲዛይን፣ በምግብ ዝግጅት እና በውበት ሙያ ያሠለጥናል፣ እንዲሁም የሠለጠኑ ምሩቃንን በኢትዮጵያ እና በውጭ አገር ካሉ ሥራዎች ጋር ያገናኛል።",
    "visible": true,
    "data": null
   },
@@ -309,6 +318,15 @@
    "lang": "am",
    "headline": "ከ*ማዕከላችን* የተገኙ ታሪኮች።",
    "body": "",
+   "visible": true,
+   "data": null
+  },
+  {
+   "id": "cmxdmrr8h0001j12q7y4g27t7",
+   "section": "placement",
+   "lang": "am",
+   "headline": "ከክህሎት *ወደ ሥራ*።",
+   "body": "የሠለጠኑ እና የተረጋገጡ ምሩቃኖቻችንን በኢትዮጵያ እና በውጭ አገር ካሉ ቀጣሪዎች ጋር እናገናኛለን፦ የልብስ ፋብሪካዎች፣ ሆቴሎች፣ ምግብ ቤቶች እና የውበት ሳሎኖች ብቁ ባለሙያዎችን ያገኛሉ፤ ወጣቶችም እውነተኛ ሥራ እና የወደፊት ተስፋ ያገኛሉ።",
    "visible": true,
    "data": null
   },
@@ -378,7 +396,13 @@
    "published": true
   }
  ],
- "/admin/subscribers": [],
+ "/admin/subscribers": [
+  {
+   "id": "cmwxj0wyd0002tgcvhwzsln55",
+   "contact": "ashenafibanchabassa01@gmail.com",
+   "createdAt": "2026-11-26T12:26:24.082Z"
+  }
+ ],
  "/admin/users": [
   {
    "id": "demo-admin",
@@ -387,8 +411,8 @@
    "phone": null,
    "role": "OWNER",
    "active": true,
-   "lastActiveAt": "2026-11-19T08:34:40.093Z",
-   "createdAt": "2026-11-19T08:34:40.093Z"
+   "lastActiveAt": "2026-12-07T19:00:10.629Z",
+   "createdAt": "2026-12-07T19:00:10.629Z"
   }
  ],
  "/admin/permissions": {
@@ -445,19 +469,6 @@
  "/admin/activity": [],
  "/admin/settings": {
   "openingDate": "2027-01-15",
-  "contact": {
-   "email": "info@[domain]",
-   "hours": "Mon–Sat · 8:00–18:00",
-   "phone": "+251 [sales phone]",
-   "mapUrl": "",
-   "tiktok": "",
-   "address": "[Kebele / landmark], Wolaita Sodo, Ethiopia",
-   "youtube": "",
-   "facebook": "",
-   "telegram": "@[damarios]",
-   "instagram": "",
-   "trainingPhone": "+251 [training phone]"
-  },
   "payroll": {
    "brackets": [],
    "pensionEmployee": 7,
@@ -485,15 +496,49 @@
   },
   "business": {
    "tin": "",
-   "name": "DaMarios Garment and Skill Training Center",
-   "nameAm": "ዳማሪዮስ ጋርመንት እና የክህሎት ማሠልጠኛ ማዕከል",
+   "name": "Damario’s Apparel Hub",
+   "nameAm": "ዳማሪዮስ አፓረል ሀብ",
    "licence": "",
    "startTime": "08:00",
    "workingDays": "Monday – Saturday"
+  },
+  "contact": {
+   "email": "info@damariosapparelhub.com",
+   "hours": "Mon–Sat · 8:00–18:00",
+   "phone": "+251 [sales phone]",
+   "mapUrl": "",
+   "tiktok": "",
+   "address": "[Kebele / landmark], Wolaita Sodo, Ethiopia",
+   "youtube": "",
+   "facebook": "",
+   "telegram": "@[damarios]",
+   "instagram": "",
+   "trainingPhone": "+251 [training phone]"
   }
  },
  "/admin/orders": [],
- "/admin/requests": [],
+ "/admin/requests": [
+  {
+   "id": "cmwxiw1gb0000tgcv8gh9v4yx",
+   "type": "WHOLESALE",
+   "name": "ASHENAFI BANCHA BASSA",
+   "phone": "+251938103340",
+   "telegram": null,
+   "neededBy": null,
+   "budget": null,
+   "company": "zamana technology plc",
+   "country": "Ethiopia",
+   "product": "Spices",
+   "quantity": null,
+   "currency": "ETB",
+   "email": "ashenafibanchabassa01@gmail.com",
+   "message": "",
+   "attachmentUrl": null,
+   "status": "CLOSED",
+   "orderId": null,
+   "createdAt": "2026-11-26T12:22:36.608Z"
+  }
+ ],
  "/admin/production/lines": [],
  "/admin/production/output": [],
  "/admin/production/products": [
@@ -700,7 +745,19 @@
   "owed": 0
  },
  "/admin/finance/transactions": [],
- "/admin/recruitment/jobs": [],
+ "/admin/recruitment/jobs": [
+  {
+   "id": "cmwxk3y210004gc8j0688xbru",
+   "title": "Security",
+   "kind": "Full time",
+   "description": "we want to hire expert security guy who has more 5 years of experience",
+   "published": true,
+   "createdAt": "2026-11-26T12:56:45.098Z",
+   "_count": {
+    "applicants": 0
+   }
+  }
+ ],
  "/admin/recruitment/applicants": [],
  "/admin/training/summary": {
   "enrolled": 0,
@@ -709,13 +766,28 @@
    "CULINARY": 0,
    "BEAUTY": 0
   },
-  "newApplications": 0,
+  "newApplications": 1,
   "feesThisMonth": 0,
   "owed": 0,
   "studentsOwing": 0,
   "certificatesReady": 0
  },
- "/admin/training/applications": [],
+ "/admin/training/applications": [
+  {
+   "id": "cmwxixrfa0001tgcvdlpamay4",
+   "department": "BEAUTY",
+   "courseId": null,
+   "name": "ASHENAFI BANCHA BASSA",
+   "phone": "+251938103340",
+   "preferredTime": "Morning",
+   "education": "Degree",
+   "age": 22,
+   "message": "i have a passion",
+   "status": "NEW",
+   "createdAt": "2026-11-26T12:23:56.948Z",
+   "course": null
+  }
+ ],
  "/admin/training/classes": [],
  "/admin/training/courses": [
   {
@@ -912,11 +984,11 @@
     "visible": true,
     "data": null
    },
-   "gallery": {
-    "id": "cmw9n3qof0010tpdkq0733mt7",
-    "section": "gallery",
+   "contact": {
+    "id": "cmw9n3qom0012tpdk7t1cd1xs",
+    "section": "contact",
     "lang": "en",
-    "headline": "Inside *DaMarios*.",
+    "headline": "Visit *Damario’s*.",
     "body": "",
     "visible": true,
     "data": null
@@ -930,21 +1002,21 @@
     "visible": true,
     "data": null
    },
-   "contact": {
-    "id": "cmw9n3qom0012tpdk7t1cd1xs",
-    "section": "contact",
+   "enquiry": {
+    "id": "cmw9n3qnx000utpdk5jiu8wqt",
+    "section": "enquiry",
     "lang": "en",
-    "headline": "Visit *DaMarios*.",
-    "body": "",
+    "headline": "Buy from *Damario’s*.",
+    "body": "Shops, restaurants, distributors, international buyers and the Ethiopian diaspora: tell us what you need and we will send a quotation.",
     "visible": true,
     "data": null
    },
-   "about": {
-    "id": "cmw9n3qnl000qtpdkz5oii73c",
-    "section": "about",
+   "hero": {
+    "id": "cmw9n3qng000ptpdkxkixu6fs",
+    "section": "hero",
     "lang": "en",
-    "headline": "Ethiopian weaving, *made modern*.",
-    "body": "Ethiopia has a rich weaving heritage and a great potential that is still largely untapped. DaMarios was founded to take this beautiful, overlooked handcraft to a higher level by blending it with modern design. Working with the natural talent and skill of local weavers, we make quality products that meet today’s fashion, and our training center passes these skills on to the next generation. Our work keeps our cultural heritage alive, creates better jobs and income for our artisans, and carries Ethiopia’s name onto the international stage.",
+    "headline": "Heritage we *weave*. Skills we *pass on*.",
+    "body": "Damario’s Apparel Hub makes quality garments for local and international markets, trains young people in fashion design, culinary arts and beautification, and connects skilled graduates with jobs in Ethiopia and abroad.",
     "visible": true,
     "data": null
    },
@@ -957,21 +1029,30 @@
     "visible": true,
     "data": null
    },
-   "enquiry": {
-    "id": "cmw9n3qnx000utpdk5jiu8wqt",
-    "section": "enquiry",
+   "gallery": {
+    "id": "cmw9n3qof0010tpdkq0733mt7",
+    "section": "gallery",
     "lang": "en",
-    "headline": "Buy from *DaMarios*.",
-    "body": "Shops, restaurants, distributors, international buyers and the Ethiopian diaspora: tell us what you need and we will send a quotation.",
+    "headline": "Inside *Damario’s*.",
+    "body": "",
     "visible": true,
     "data": null
    },
-   "hero": {
-    "id": "cmw9n3qng000ptpdkxkixu6fs",
-    "section": "hero",
+   "about": {
+    "id": "cmw9n3qnl000qtpdkz5oii73c",
+    "section": "about",
     "lang": "en",
-    "headline": "Heritage we *weave*. Skills we *pass on*.",
-    "body": "DaMarios produces garments and spices for local and international markets, and trains the next generation in fashion design, culinary arts and beautification.",
+    "headline": "Ethiopian weaving, *made modern*.",
+    "body": "Ethiopia has a rich weaving heritage and a great potential that is still largely untapped. Damario’s Apparel Hub was founded to take this beautiful, overlooked handcraft to a higher level by blending it with modern design. Working with the natural talent and skill of local weavers, we make quality products that meet today’s fashion, and our training center passes these skills on to the next generation. Our work keeps our cultural heritage alive, creates better jobs and income for our artisans, and carries Ethiopia’s name onto the international stage.",
+    "visible": true,
+    "data": null
+   },
+   "placement": {
+    "id": "cmxdmrr8d0000j12qkn0grjt4",
+    "section": "placement",
+    "lang": "en",
+    "headline": "From skills *to careers*.",
+    "body": "We connect our trained, certified graduates with employers in Ethiopia and abroad: garment factories, hotels, restaurants and salons get skilled, job-ready people, and young people get real work and a future.",
     "visible": true,
     "data": null
    }
@@ -1240,7 +1321,7 @@
    }
   ],
   "contact": {
-   "email": "info@[domain]",
+   "email": "info@damariosapparelhub.com",
    "hours": "Mon–Sat · 8:00–18:00",
    "phone": "+251 [sales phone]",
    "mapUrl": "",
@@ -1252,7 +1333,16 @@
    "instagram": "",
    "trainingPhone": "+251 [training phone]"
   },
-  "openingDate": "2027-01-15"
+  "openingDate": "2027-01-15",
+  "jobs": [
+   {
+    "id": "cmwxk3y210004gc8j0688xbru",
+    "title": "Security",
+    "kind": "Full time",
+    "description": "we want to hire expert security guy who has more 5 years of experience",
+    "createdAt": "2026-11-26T12:56:45.098Z"
+   }
+  ]
  },
  "/public/site?lang=am": {
   "content": {
@@ -1328,11 +1418,11 @@
     "visible": true,
     "data": null
    },
-   "gallery": {
-    "id": "cmwkggaz0001g4942lfup3amd",
-    "section": "gallery",
+   "contact": {
+    "id": "cmwkggaz8001i4942gdlpurh4",
+    "section": "contact",
     "lang": "am",
-    "headline": "ዳማሪዮስ *ከውስጥ*።",
+    "headline": "*ዳማሪዮስን* ይጎብኙ።",
     "body": "",
     "visible": true,
     "data": null
@@ -1343,33 +1433,6 @@
     "lang": "am",
     "headline": "ከ*ማዕከላችን* የተገኙ ታሪኮች።",
     "body": "",
-    "visible": true,
-    "data": null
-   },
-   "contact": {
-    "id": "cmwkggaz8001i4942gdlpurh4",
-    "section": "contact",
-    "lang": "am",
-    "headline": "*ዳማሪዮስን* ይጎብኙ።",
-    "body": "",
-    "visible": true,
-    "data": null
-   },
-   "about": {
-    "id": "sc_about_am",
-    "section": "about",
-    "lang": "am",
-    "headline": "ስለ ዳማሪዮስ",
-    "body": "ኢትዮጵያ በሽመና ጥበብ እጅግ የበለፀገ ታሪክ እና በብዙዎች ዘንድ ያልተነካ ትልቅ እምቅ ሀብት አላት። የእኛ አላማ ይህንን ብዙ ትኩረት ያልተሰጠውን፣ ነገር ግን እጅግ ውብ የሆነውን የእጅ ጥበብ ስራ ከዘመናዊ የዲዛይን ጥበብ ጋር በማዋሃድ ወደ ላቀ ደረጃ ማሳደግ ነው። የአገር ውስጥ ሸማኞችን የተፈጥሮ ታለንት እና ክህሎት በመጠቀም፣ ጥራቱን የጠበቀና የወቅቱን የፋሽን ፍላጎት የሚያሟላ ምርት ለገበያ እናቀርባለን። ይህ ስራ የባህል እሴታችንን ጠብቆ ማቆየት ብቻ ሳይሆን፣ ለባለሙያዎቻችን የተሻለ የስራ እድል እና ገቢ የሚፈጥር፣ እንዲሁም የሀገራችንን ስም በአለም አቀፍ መድረክ የሚያስጠራ የፈጠራ ስራ ነው።",
-    "visible": true,
-    "data": null
-   },
-   "vision": {
-    "id": "sc_vision_am",
-    "section": "vision",
-    "lang": "am",
-    "headline": "ራዕያችን",
-    "body": "ራዕያችን በኢትዮጵያ በዝቅተኛ ደረጃ የሚታየውን የሽመና ዘርፍ ወደ ዘመናዊ፣ ከፍተኛ ጥራት ያለው እና ለአለም አቀፍ ገበያ የሚመጥን የፈጠራ ኢንዱስትሪ መለወጥ ነው።",
     "visible": true,
     "data": null
    },
@@ -1387,7 +1450,43 @@
     "section": "hero",
     "lang": "am",
     "headline": "ቅርሳችንን *እንሸምናለን*። ክህሎትን *እናስተላልፋለን*።",
-    "body": "ዳማሪዮስ ለአገር ውስጥ እና ለዓለም አቀፍ ገበያ አልባሳትና ቅመማ ቅመም ያመርታል፤ እንዲሁም ቀጣዩን ትውልድ በፋሽን ዲዛይን፣ በምግብ ዝግጅት እና በውበት ሙያ ያሠለጥናል።",
+    "body": "ዳማሪዮስ አፓረል ሀብ ለአገር ውስጥ እና ለዓለም አቀፍ ገበያ ጥራት ያላቸው አልባሳትን ያመርታል፣ ወጣቶችን በፋሽን ዲዛይን፣ በምግብ ዝግጅት እና በውበት ሙያ ያሠለጥናል፣ እንዲሁም የሠለጠኑ ምሩቃንን በኢትዮጵያ እና በውጭ አገር ካሉ ሥራዎች ጋር ያገናኛል።",
+    "visible": true,
+    "data": null
+   },
+   "vision": {
+    "id": "sc_vision_am",
+    "section": "vision",
+    "lang": "am",
+    "headline": "ራዕያችን",
+    "body": "ራዕያችን በኢትዮጵያ በዝቅተኛ ደረጃ የሚታየውን የሽመና ዘርፍ ወደ ዘመናዊ፣ ከፍተኛ ጥራት ያለው እና ለአለም አቀፍ ገበያ የሚመጥን የፈጠራ ኢንዱስትሪ መለወጥ ነው።",
+    "visible": true,
+    "data": null
+   },
+   "gallery": {
+    "id": "cmwkggaz0001g4942lfup3amd",
+    "section": "gallery",
+    "lang": "am",
+    "headline": "ዳማሪዮስ *ከውስጥ*።",
+    "body": "",
+    "visible": true,
+    "data": null
+   },
+   "about": {
+    "id": "sc_about_am",
+    "section": "about",
+    "lang": "am",
+    "headline": "ስለ ዳማሪዮስ",
+    "body": "ኢትዮጵያ በሽመና ጥበብ እጅግ የበለፀገ ታሪክ እና በብዙዎች ዘንድ ያልተነካ ትልቅ እምቅ ሀብት አላት። የእኛ አላማ ይህንን ብዙ ትኩረት ያልተሰጠውን፣ ነገር ግን እጅግ ውብ የሆነውን የእጅ ጥበብ ስራ ከዘመናዊ የዲዛይን ጥበብ ጋር በማዋሃድ ወደ ላቀ ደረጃ ማሳደግ ነው። የአገር ውስጥ ሸማኞችን የተፈጥሮ ታለንት እና ክህሎት በመጠቀም፣ ጥራቱን የጠበቀና የወቅቱን የፋሽን ፍላጎት የሚያሟላ ምርት ለገበያ እናቀርባለን። ይህ ስራ የባህል እሴታችንን ጠብቆ ማቆየት ብቻ ሳይሆን፣ ለባለሙያዎቻችን የተሻለ የስራ እድል እና ገቢ የሚፈጥር፣ እንዲሁም የሀገራችንን ስም በአለም አቀፍ መድረክ የሚያስጠራ የፈጠራ ስራ ነው።",
+    "visible": true,
+    "data": null
+   },
+   "placement": {
+    "id": "cmxdmrr8h0001j12q7y4g27t7",
+    "section": "placement",
+    "lang": "am",
+    "headline": "ከክህሎት *ወደ ሥራ*።",
+    "body": "የሠለጠኑ እና የተረጋገጡ ምሩቃኖቻችንን በኢትዮጵያ እና በውጭ አገር ካሉ ቀጣሪዎች ጋር እናገናኛለን፦ የልብስ ፋብሪካዎች፣ ሆቴሎች፣ ምግብ ቤቶች እና የውበት ሳሎኖች ብቁ ባለሙያዎችን ያገኛሉ፤ ወጣቶችም እውነተኛ ሥራ እና የወደፊት ተስፋ ያገኛሉ።",
     "visible": true,
     "data": null
    }
@@ -1656,7 +1755,7 @@
    }
   ],
   "contact": {
-   "email": "info@[domain]",
+   "email": "info@damariosapparelhub.com",
    "hours": "Mon–Sat · 8:00–18:00",
    "phone": "+251 [sales phone]",
    "mapUrl": "",
@@ -1668,7 +1767,16 @@
    "instagram": "",
    "trainingPhone": "+251 [training phone]"
   },
-  "openingDate": "2027-01-15"
+  "openingDate": "2027-01-15",
+  "jobs": [
+   {
+    "id": "cmwxk3y210004gc8j0688xbru",
+    "title": "Security",
+    "kind": "Full time",
+    "description": "we want to hire expert security guy who has more 5 years of experience",
+    "createdAt": "2026-11-26T12:56:45.098Z"
+   }
+  ]
  },
  "/admin/people/payroll/:period": null
 }
