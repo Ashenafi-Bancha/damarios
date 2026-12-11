@@ -237,6 +237,24 @@
    "body": "Our vision is to transform Ethiopia’s under-valued weaving sector into a modern, high-quality creative industry that is ready for the international market.",
    "visible": true,
    "data": null
+  },
+  {
+   "id": "cmxdylvaj000t2d6tgywxpmew",
+   "section": "why",
+   "lang": "en",
+   "headline": "Built to *last*.",
+   "body": "",
+   "visible": true,
+   "data": null
+  },
+  {
+   "id": "cmxdylva7000s2d6ttfkk06vp",
+   "section": "workwear",
+   "lang": "en",
+   "headline": "Made to order, *any complexity*.",
+   "body": "We specialize in custom-made garments of any complexity, from everyday workwear to specialist uniforms, produced to order for businesses and institutions.",
+   "visible": true,
+   "data": null
   }
  ],
  "/admin/content?lang=am": [
@@ -401,6 +419,24 @@
    "body": "ራዕያችን በኢትዮጵያ በዝቅተኛ ደረጃ የሚታየውን የሽመና ዘርፍ ወደ ዘመናዊ፣ ከፍተኛ ጥራት ያለው እና ለአለም አቀፍ ገበያ የሚመጥን የፈጠራ ኢንዱስትሪ መለወጥ ነው።",
    "visible": true,
    "data": null
+  },
+  {
+   "id": "cmxdylvc3001d2d6tvs07dt3q",
+   "section": "why",
+   "lang": "am",
+   "headline": "እንዲቆይ *የተሠራ*።",
+   "body": "",
+   "visible": true,
+   "data": null
+  },
+  {
+   "id": "cmxdylvbz001c2d6tpaavbfm8",
+   "section": "workwear",
+   "lang": "am",
+   "headline": "በትዕዛዝ የሚሠራ፣ *ውስብስብነቱ ምንም ይሁን*።",
+   "body": "ውስብስብነታቸው ምንም ቢሆን በትዕዛዝ የሚሠሩ አልባሳትን እናመርታለን፤ ከዕለት ተዕለት የሥራ ልብስ እስከ ልዩ ዩኒፎርሞች ለድርጅቶችና ለተቋማት በትዕዛዝ እናዘጋጃለን።",
+   "visible": true,
+   "data": null
   }
  ],
  "/admin/news": [
@@ -447,8 +483,8 @@
    "phone": null,
    "role": "OWNER",
    "active": true,
-   "lastActiveAt": "2026-12-07T22:58:48.413Z",
-   "createdAt": "2026-12-07T22:58:48.413Z"
+   "lastActiveAt": "2026-12-08T00:32:12.859Z",
+   "createdAt": "2026-12-08T00:32:12.859Z"
   }
  ],
  "/admin/permissions": {
@@ -1109,6 +1145,24 @@
     "body": "Cotton farmers, fabric and accessory suppliers, service providers, investors and development partners: Damario’s is building a garment industry in Wolaita Sodo, and we are looking for partners to grow with.",
     "visible": true,
     "data": null
+   },
+   "workwear": {
+    "id": "cmxdylva7000s2d6ttfkk06vp",
+    "section": "workwear",
+    "lang": "en",
+    "headline": "Made to order, *any complexity*.",
+    "body": "We specialize in custom-made garments of any complexity, from everyday workwear to specialist uniforms, produced to order for businesses and institutions.",
+    "visible": true,
+    "data": null
+   },
+   "why": {
+    "id": "cmxdylvaj000t2d6tgywxpmew",
+    "section": "why",
+    "lang": "en",
+    "headline": "Built to *last*.",
+    "body": "",
+    "visible": true,
+    "data": null
    }
   },
   "products": [
@@ -1559,6 +1613,24 @@
     "lang": "am",
     "headline": "*አብረን* እንደግ።",
     "body": "የጥጥ አርሶ አደሮች፣ የጨርቅና የአክሰሰሪ አቅራቢዎች፣ አገልግሎት ሰጪዎች፣ ባለሀብቶች እና የልማት አጋሮች፦ ዳማሪዮስ በወላይታ ሶዶ የአልባሳት ኢንዱስትሪ እየገነባ ነው፤ አብረውን የሚያድጉ አጋሮችን እንፈልጋለን።",
+    "visible": true,
+    "data": null
+   },
+   "workwear": {
+    "id": "cmxdylvbz001c2d6tpaavbfm8",
+    "section": "workwear",
+    "lang": "am",
+    "headline": "በትዕዛዝ የሚሠራ፣ *ውስብስብነቱ ምንም ይሁን*።",
+    "body": "ውስብስብነታቸው ምንም ቢሆን በትዕዛዝ የሚሠሩ አልባሳትን እናመርታለን፤ ከዕለት ተዕለት የሥራ ልብስ እስከ ልዩ ዩኒፎርሞች ለድርጅቶችና ለተቋማት በትዕዛዝ እናዘጋጃለን።",
+    "visible": true,
+    "data": null
+   },
+   "why": {
+    "id": "cmxdylvc3001d2d6tvs07dt3q",
+    "section": "why",
+    "lang": "am",
+    "headline": "እንዲቆይ *የተሠራ*።",
+    "body": "",
     "visible": true,
     "data": null
    }

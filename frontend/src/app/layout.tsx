@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   title: { default: `${BRAND.name} · Garment Production, Skill Training, Global Placement`, template: `%s · ${BRAND.short}` },
   description: DESCRIPTION,
   applicationName: BRAND.name,
-  keywords: ['Damario’s Apparel Hub', 'Damarios', 'apparel Ethiopia', 'garment manufacturing Ethiopia', 'ethical garment production', 'skill training Ethiopia', 'job placement Ethiopia', 'workforce development', 'Made in Ethiopia', 'Wolaita garment industry', 'Ethiopian cotton', 'invest in Ethiopia', 'garment suppliers Ethiopia', 'Wolaita Sodo', 'Ethiopian garments', 'Ethiopian handweaving', 'Wolaita dinguza', 'Ethiopian spices', 'berbere', 'fashion design training Ethiopia', 'culinary training', 'beauty training'],
+  keywords: ['Damario’s Apparel Hub', 'Damarios', 'apparel Ethiopia', 'garment manufacturing Ethiopia', 'ethical garment production', 'skill training Ethiopia', 'job placement Ethiopia', 'workforce development', 'Made in Ethiopia', 'workwear Ethiopia', 'uniforms Ethiopia', 'custom garments', 'medical clothing', 'hotel uniforms', 'Wolaita garment industry', 'Ethiopian cotton', 'invest in Ethiopia', 'garment suppliers Ethiopia', 'Wolaita Sodo', 'Ethiopian garments', 'Ethiopian handweaving', 'Wolaita dinguza', 'Ethiopian spices', 'berbere', 'fashion design training Ethiopia', 'culinary training', 'beauty training'],
   alternates: { canonical: '/', languages: { en: '/', am: '/?lang=am' } },
   openGraph: {
     title: BRAND.name,

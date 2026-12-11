@@ -16,6 +16,8 @@ import { Gallery, News } from './Gallery';
 import { Careers } from './Careers';
 import { Placement } from './Placement';
 import { Partners } from './Partners';
+import { Workwear } from './Workwear';
+import { WhyUs } from './WhyUs';
 import { Contact, Footer, telUrl, tgUrl } from './Contact';
 import { TelegramIcon, WhatsAppIcon } from './Icons';
 import { whatsappUrl } from '@/lib/forms';
@@ -81,7 +83,9 @@ function Page({ initial }: { initial: SiteData }) {
           <Vision />
           <Impact />
           <Production />
+          <Workwear />
           <Collection />
+          <WhyUs />
           <Enquiry />
           <Training />
           <Admissions />

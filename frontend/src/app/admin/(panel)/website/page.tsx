@@ -10,7 +10,7 @@ import ResourceManager from '@/components/admin/ResourceManager';
 
 const SECTIONS: { id: string; name: string }[] = [
   { id: 'hero', name: 'Home (hero)' }, { id: 'about', name: 'About' }, { id: 'vision', name: 'Vision (weaving)' }, { id: 'impact', name: 'Why it matters' }, { id: 'partners', name: 'Partners & investors' },
-  { id: 'production', name: 'Production (intro)' }, { id: 'garments', name: 'Garment production' }, { id: 'spices', name: 'Spice production' },
+  { id: 'production', name: 'Production (intro)' }, { id: 'garments', name: 'Garment production' }, { id: 'spices', name: 'Spice production' }, { id: 'workwear', name: 'Workwear & custom garments' }, { id: 'why', name: 'Why choose us' },
   { id: 'enquiry', name: 'Wholesale & export' },
   { id: 'training', name: 'Training center (intro)' }, { id: 'dept-fashion', name: 'Fashion design' }, { id: 'dept-culinary', name: 'Culinary arts' },
   { id: 'dept-beauty', name: 'Beautification' }, { id: 'admissions', name: 'Admissions' }, { id: 'placement', name: 'Global placement' },
