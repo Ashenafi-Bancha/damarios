@@ -19,6 +19,7 @@ import { Partners } from './Partners';
 import { Workwear } from './Workwear';
 import { WhyUs } from './WhyUs';
 import { Contact, Footer, telUrl, tgUrl } from './Contact';
+import { Grain, Intro } from './Cinema';
 import { TelegramIcon, WhatsAppIcon } from './Icons';
 import { whatsappUrl } from '@/lib/forms';
 import { labels } from '@/lib/i18n';
@@ -73,6 +74,8 @@ function Page({ initial }: { initial: SiteData }) {
 
   return (
     <SiteContext.Provider value={ctx}>
+      <Intro />
+      <Grain />
       <motion.div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gold" style={{ scaleX: progress }} />
       <div id="top">
         <Header />

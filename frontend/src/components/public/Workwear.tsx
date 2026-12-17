@@ -4,6 +4,7 @@ import { BedDouble, Plus, Shirt, Snowflake, Sparkles, Stethoscope, Tent, Wrench 
 import { useBlock, useSite } from './SiteContext';
 import { Headline } from './Sections';
 import Reveal from './Reveal';
+import { Tilt } from './Cinema';
 
 /** Garments made to order, from the owner's list of capabilities. */
 const ITEMS = [
@@ -38,10 +39,12 @@ export function Workwear() {
           {ITEMS.map(({ Icon, en, am: a }, i) => (
             <li key={en}>
               <Reveal delay={(i % 4) * 0.05} className="h-full">
-                <div className="flex h-full flex-col gap-3 rounded-[10px] border border-ivory-line bg-white p-5 md:p-6">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-teal-tint text-teal"><Icon className="h-5 w-5" /></span>
-                  <span className="font-serif text-[21px] leading-tight md:text-[23px]">{am ? a : en}</span>
-                </div>
+                <Tilt className="h-full">
+                  <div className="flex h-full flex-col gap-3 rounded-[10px] border border-ivory-line bg-white p-5 shadow-[0_1px_0_rgba(6,43,87,.04)] transition-shadow duration-300 hover:shadow-[0_24px_50px_-20px_rgba(6,43,87,.35)] md:p-6">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-teal-tint text-teal [transform:translateZ(30px)]"><Icon className="h-5 w-5" /></span>
+                    <span className="font-serif text-[21px] leading-tight [transform:translateZ(20px)] md:text-[23px]">{am ? a : en}</span>
+                  </div>
+                </Tilt>
               </Reveal>
             </li>
           ))}

@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useBlock, useSite } from './SiteContext';
 import Reveal from './Reveal';
 import Photo from './Photo';
@@ -24,12 +24,31 @@ export function Marquee() {
 }
 
 /** Renders a headline, putting words wrapped in *stars* in italics. */
+/**
+ * A section headline. Words in *stars* are emphasised. When it scrolls into view, each word rises from behind
+ * an invisible line, one after another, like a film title.
+ */
 export function Headline({ text, as: Tag = 'h2', className = 'h2' }: { text: string; as?: 'h2' | 'h3'; className?: string }) {
-  const parts = text.split(/(\*[^*]+\*)/g);
+  const reduce = useReducedMotion();
+  const parts = text.split(/(\*[^*]+\*)/g).filter(Boolean);
+  if (reduce) {
+    return <Tag className={className}>{parts.map((p, i) => (p.startsWith('*') ? <em key={i}>{p.slice(1, -1)}</em> : <span key={i}>{p}</span>))}</Tag>;
+  }
+  let n = 0;
+  const words = (p: string) => p.split(/(\s+)/).map((w, j) => {
+    if (!w.trim()) return w;
+    const i = n++;
+    return (
+      <span key={j} className="inline-block overflow-hidden pb-[.12em] align-top">
+        <motion.span className="inline-block" variants={{ hidden: { y: '110%' }, shown: { y: '0%', transition: { duration: 0.9, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] } } }}>{w}</motion.span>
+      </span>
+    );
+  });
+  const MotionTag = Tag === 'h3' ? motion.h3 : motion.h2;
   return (
-    <Tag className={className}>
-      {parts.map((p, i) => (p.startsWith('*') ? <em key={i}>{p.slice(1, -1)}</em> : <span key={i}>{p}</span>))}
-    </Tag>
+    <MotionTag className={className} initial="hidden" whileInView="shown" viewport={{ once: true, margin: '-60px' }}>
+      {parts.map((p, i) => (p.startsWith('*') ? <em key={i}>{words(p.slice(1, -1))}</em> : <span key={i}>{words(p)}</span>))}
+    </MotionTag>
   );
 }
 

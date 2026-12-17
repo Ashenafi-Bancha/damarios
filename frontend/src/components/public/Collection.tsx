@@ -1,8 +1,8 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { useSite } from './SiteContext';
 import { Headline } from './Sections';
@@ -42,7 +42,7 @@ export function Collection() {
   const current = open === null ? null : pick(DESIGNS[open]);
 
   return (
-    <section id="collection" aria-label={tx('Our collection', 'ስብስባችን')} className="section bg-ivory-warm">
+    <section id="collection" aria-label={tx('Our collection', 'ስብስባችን')} className="section overflow-hidden bg-ivory-warm">
       <div className="wrap">
         <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-5">
           <div>
@@ -53,24 +53,7 @@ export function Collection() {
           <button type="button" onClick={() => startEnquiry('Garments')} className="btn btn-ink">{tx('Order from the collection', 'ከስብስቡ ይዘዙ')}</button>
         </Reveal>
 
-        <ul className="grid grid-cols-2 gap-3.5 md:grid-cols-4 md:gap-5">
-          {DESIGNS.map(pick).map((d, i) => (
-            <li key={d.src}>
-              <Reveal delay={(i % 4) * 0.06}>
-                <button type="button" onClick={() => setOpen(i)} aria-label={`${tx('View larger', 'አስፍተው ይመልከቱ')}: ${d.title}`}
-                  className="group block w-full overflow-hidden rounded-lg bg-white text-left shadow-[0_10px_30px_rgba(6,43,87,.06)]">
-                  <span className="relative block aspect-[3/4] overflow-hidden">
-                    <Image src={d.src} alt={d.title} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
-                  </span>
-                  <span className="block p-3.5 md:p-5">
-                    <span className="block font-serif text-lg leading-tight md:text-2xl">{d.title}</span>
-                    <span className="mt-1 block text-xs text-muted md:text-sm">{d.note}</span>
-                  </span>
-                </button>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
+        <Coverflow items={DESIGNS.map(pick)} onOpen={setOpen} />
       </div>
 
       <AnimatePresence>
@@ -93,5 +76,95 @@ export function Collection() {
         )}
       </AnimatePresence>
     </section>
+  );
+}
+
+type Design = { src: string; title: string; note: string };
+
+/**
+ * The collection as a 3D carousel: the chosen design faces the visitor, the others turn away into depth on both sides.
+ * Swipe or drag to move (phones and mouse), tap a side design to bring it forward, tap the front one to see it large.
+ */
+function Coverflow({ items, onOpen }: { items: Design[]; onOpen: (i: number) => void }) {
+  const { tx } = useSite();
+  const reduce = useReducedMotion();
+  const [index, setIndex] = useState(0);
+  const [narrow, setNarrow] = useState(false);
+  // A drag that moved the carousel must not also count as a tap on the design under the finger.
+  const dragged = useRef(false);
+  const n = items.length;
+  const go = useCallback((dir: number) => setIndex((i) => (i + dir + n) % n), [n]);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const on = () => setNarrow(mq.matches);
+    on();
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+
+  const spacing = narrow ? 118 : 250;
+  const current = items[index];
+
+  return (
+    <div className="relative" onKeyDown={(e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); }}>
+      <motion.div
+        className="relative mx-auto h-[400px] touch-pan-y select-none [perspective:1400px] md:h-[540px]"
+        drag={reduce ? false : 'x'} dragConstraints={{ left: 0, right: 0 }} dragElastic={0.18} dragSnapToOrigin
+        onPointerDown={() => { dragged.current = false; }}
+        onDragStart={() => { dragged.current = true; }}
+        onDragEnd={(_, info) => { if (info.offset.x < -50 || info.velocity.x < -400) go(1); else if (info.offset.x > 50 || info.velocity.x > 400) go(-1); }}
+      >
+        <ul className="absolute inset-0 [transform-style:preserve-3d]" aria-label={tx('Designs', 'ዲዛይኖች')}>
+          {items.map((d, i) => {
+            // Shortest way round the ring, so the carousel loops.
+            let off = i - index;
+            if (off > n / 2) off -= n;
+            if (off < -n / 2) off += n;
+            const abs = Math.abs(off);
+            const front = off === 0;
+            return (
+              <motion.li
+                key={d.src}
+                className="absolute left-1/2 top-0 h-[360px] w-[240px] -ml-[120px] md:h-[480px] md:w-[340px] md:-ml-[170px]"
+                style={{ zIndex: 20 - abs, pointerEvents: abs > 2 ? 'none' : 'auto' }}
+                animate={{
+                  x: off * spacing,
+                  z: -abs * (narrow ? 140 : 220),
+                  rotateY: off * (narrow ? -32 : -38),
+                  opacity: abs > 2 ? 0 : abs === 2 ? 0.45 : 1,
+                  filter: front ? 'brightness(1)' : 'brightness(.62)',
+                }}
+                transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 120, damping: 20, mass: 0.9 }}
+              >
+                <button
+                  type="button"
+                  onClick={() => { if (dragged.current) return; if (front) onOpen(i); else setIndex(i); }}
+                  aria-label={front ? `${tx('View larger', 'አስፍተው ይመልከቱ')}: ${d.title}` : `${tx('Show', 'አሳይ')}: ${d.title}`}
+                  aria-current={front ? 'true' : undefined}
+                  className="group relative block h-full w-full overflow-hidden rounded-xl bg-white shadow-[0_40px_80px_-30px_rgba(6,43,87,.55)]"
+                >
+                  <Image src={d.src} alt={d.title} fill draggable={false} sizes="(min-width: 768px) 340px, 240px" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                  {/* A soft reflection of light across the front design. */}
+                  {front && <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent" />}
+                </button>
+              </motion.li>
+            );
+          })}
+        </ul>
+      </motion.div>
+
+      <div className="mx-auto mt-8 flex max-w-[640px] items-center justify-between gap-4">
+        <button type="button" onClick={() => go(-1)} aria-label={tx('Previous design', 'ያለፈው ዲዛይን')} className="flex h-12 w-12 flex-none items-center justify-center rounded-full border border-ink/20 text-ink transition-colors hover:bg-ink hover:text-white"><ArrowLeft className="h-5 w-5" /></button>
+        <AnimatePresence mode="wait">
+          <motion.div key={current.src} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.35 }} className="min-w-0 text-center" aria-live="polite">
+            <p className="font-serif text-2xl leading-tight md:text-[30px]">{current.title}</p>
+            <p className="mt-1 text-sm text-muted">{current.note}</p>
+            <p className="mt-2 font-serif text-sm text-teal">{String(index + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}</p>
+          </motion.div>
+        </AnimatePresence>
+        <button type="button" onClick={() => go(1)} aria-label={tx('Next design', 'ቀጣዩ ዲዛይን')} className="flex h-12 w-12 flex-none items-center justify-center rounded-full border border-ink/20 text-ink transition-colors hover:bg-ink hover:text-white"><ArrowRight className="h-5 w-5" /></button>
+      </div>
+    </div>
   );
 }

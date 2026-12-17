@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useBlock, useSite } from './SiteContext';
 import { Headline } from './Sections';
 import Reveal from './Reveal';
+import { ScrubText, Tilt } from './Cinema';
 
 /** The founder's plan for Ethiopian weaving (ሽመና), from her announcement: the challenge, and three answers to it. */
 const CHALLENGES = {
@@ -35,7 +36,9 @@ export function Vision() {
           <Reveal className="flex min-w-0 flex-[1.2_1_460px] flex-col gap-6">
             <p className="eyebrow m-0 text-gold">{tx('Our vision · ሽመና', 'ራዕያችን · ሽመና')}</p>
             <Headline text={vision.headline} />
-            <blockquote className="border-l-2 border-gold pl-5 font-serif text-[22px] italic leading-snug text-white md:text-[28px]">“{vision.body}”</blockquote>
+            <blockquote className="border-l-2 border-gold pl-5">
+              <ScrubText text={`“${vision.body}”`} className="font-serif text-[22px] italic leading-snug text-white md:text-[28px]" />
+            </blockquote>
             <div className="rounded-lg border border-ink-line bg-ink-soft/60 p-5 md:p-6">
               <p className="text-xs font-semibold tracking-[.2em] text-gold">{tx('THE CHALLENGE', 'ተግዳሮቱ')}</p>
               <p className="mt-2 leading-relaxed text-muted-mist">{tx('Weaving in Ethiopia has great talent and potential, but three things have held it back:', 'የኢትዮጵያ ሽመና ትልቅ ተሰጥኦ እና እምቅ አቅም አለው፤ ነገር ግን ሦስት ነገሮች ወደ ኋላ አስቀርተውታል፦')}</p>
@@ -62,10 +65,14 @@ export function Vision() {
           <p className="text-xs font-semibold tracking-[.2em] text-gold">{tx('OUR SOLUTION', 'መፍትሔያችን')}</p>
           <ol className="mt-5 grid gap-5 md:grid-cols-3">
             {PILLARS[lang === 'am' ? 'am' : 'en'].map((p) => (
-              <li key={p.n} className="rounded-lg border border-ink-line bg-white/[.03] p-6 md:p-7">
-                <span className="font-serif text-4xl text-gold">{p.n}</span>
-                <h3 className="mt-3 font-serif text-[28px] leading-tight">{p.title}</h3>
-                <p className="mt-2 leading-relaxed text-muted-mist">{p.body}</p>
+              <li key={p.n}>
+                <Tilt className="h-full" max={7}>
+                  <div className="h-full rounded-lg border border-ink-line bg-white/[.03] p-6 transition-colors duration-300 hover:border-gold/50 hover:bg-white/[.06] md:p-7">
+                    <span className="block font-serif text-4xl text-gold [transform:translateZ(35px)]">{p.n}</span>
+                    <h3 className="mt-3 font-serif text-[28px] leading-tight [transform:translateZ(20px)]">{p.title}</h3>
+                    <p className="mt-2 leading-relaxed text-muted-mist">{p.body}</p>
+                  </div>
+                </Tilt>
               </li>
             ))}
           </ol>

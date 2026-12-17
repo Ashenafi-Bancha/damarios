@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { useBlock, useSite } from './SiteContext';
 import { BRAND, brandLine } from '@/lib/brand';
@@ -22,7 +22,7 @@ function RiseText({ text }: { text: string }) {
     <>
       {text.split(' ').map((w, i) => (
         <span key={i} className="inline-block overflow-hidden pb-2 align-top">
-          <span className={'inline-block animate-rise ' + (w.includes('*') ? 'italic text-gold' : '')} style={{ animationDelay: `${0.35 + i * 0.08}s` }}>
+          <span className={'inline-block animate-rise ' + (w.includes('*') ? 'italic text-gold' : '')} style={{ animationDelay: `calc(${0.35 + i * 0.08}s + var(--intro))` }}>
             {w.replace(/\*/g, '')}&nbsp;
           </span>
         </span>
@@ -31,7 +31,8 @@ function RiseText({ text }: { text: string }) {
   );
 }
 
-const fade = (delay: number) => ({ className: 'animate-fadeup', style: { animationDelay: `${delay}s` } });
+/** Entrance animation, started after the opening curtain on a first visit (--intro, see globals.css). */
+const fade = (delay: number) => ({ className: 'animate-fadeup', style: { animationDelay: `calc(${delay}s + var(--intro))` } });
 
 export default function Hero() {
   const { tx, lang } = useSite();
@@ -39,6 +40,12 @@ export default function Hero() {
   const hero = useBlock('hero');
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
+  // As the visitor scrolls past, the photos push in and the text drifts up and fades: a slow camera move.
+  const section = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end start'] });
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.18]);
+  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '-28%']);
+  const textOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
 
   useEffect(() => {
     const id = window.setInterval(() => setActive((i) => (i + 1) % SLIDES.length), SLIDE_MS);
@@ -49,9 +56,9 @@ export default function Hero() {
   const links = ['#production', '#training', '#placement'];
 
   return (
-    <section aria-label={tx('Welcome', 'እንኳን ደህና መጡ')} className="dark relative isolate flex min-h-[calc(100svh-86px)] flex-col overflow-hidden bg-ink-deep text-white">
+    <section ref={section} aria-label={tx('Welcome', 'እንኳን ደህና መጡ')} className="dark relative isolate flex min-h-[calc(100svh-86px)] flex-col overflow-hidden bg-ink-deep text-white">
       {/* Slideshow */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10">
+      <motion.div aria-hidden="true" className="absolute inset-0 -z-10" style={reduce ? undefined : { scale: bgScale }}>
         {SLIDES.map((s, i) => (
           <div key={s.src} className="absolute inset-0 transition-opacity ease-in-out" style={{ opacity: i === active ? 1 : 0, transitionDuration: '2200ms' }}>
             <Image
@@ -66,9 +73,9 @@ export default function Hero() {
         <div className="absolute inset-0 bg-ink/45 mix-blend-multiply" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink-deep/95 via-ink/70 to-ink/10" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink-deep via-transparent to-ink-deep/40" />
-      </div>
+      </motion.div>
 
-      <div className="wrap relative flex flex-1 flex-col justify-center py-16 md:py-24">
+      <motion.div className="wrap relative flex flex-1 flex-col justify-center py-16 md:py-24" style={reduce ? undefined : { y: textY, opacity: textOpacity }}>
         <div className="max-w-[760px]">
           <p className={'flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[.3em] text-gold md:text-xs ' + fade(0.05).className} style={fade(0.05).style}>
             <span className="h-px w-10 bg-gold" />
@@ -95,7 +102,7 @@ export default function Hero() {
             <a href="#apply" className="btn btn-ghost">{tx('Apply to train', 'ለስልጠና ያመልክቱ')} <ArrowRight className="h-4 w-4" /></a>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* The three pillars, and which photo is showing. */}
       <div className={'wrap relative pb-8 md:pb-10 ' + fade(1.2).className} style={fade(1.2).style}>
