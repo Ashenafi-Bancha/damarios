@@ -22,3 +22,4 @@ Replace them with real DaMarios photos from the admin panel when available.
 - news-graduation.jpg: https://unsplash.com/photos/a-group-of-people-in-graduation-gowns-posing-for-a-picture-FQqRVH1EVjg
 - news-intake.jpg: https://unsplash.com/photos/fashion-illustration-sketches-on-paper-r5xHI_H44aM
 - news-market.jpg: https://unsplash.com/photos/assorted-seed-and-powder-sack-lot-vNrpgkrRtlk
+- damarios-garment-production-center01..03.jpg, cultural-design-in-fashion.jpg: provided by the owner (DaMarios)

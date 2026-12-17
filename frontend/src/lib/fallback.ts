@@ -47,7 +47,7 @@ export const FALLBACK_SITE: SiteData = {
   ],
   jobs: [],
   gallery: [
-    { id: 'g1', title: 'Garment production line', category: 'GARMENTS', tall: true, imageUrl: '/images/gallery-tailor.jpg' }, { id: 'g2', title: 'Spice cleaning & grinding', category: 'SPICES', tall: false, imageUrl: '/images/gallery-chili.jpg' },
+    { id: 'g1', title: 'Garment production line', category: 'GARMENTS', tall: true, imageUrl: '/images/damarios-garment-production-center02.jpg' }, { id: 'g2', title: 'Spice cleaning & grinding', category: 'SPICES', tall: false, imageUrl: '/images/gallery-chili.jpg' },
     { id: 'g3', title: 'Fashion students at work', category: 'TRAINING', tall: false, imageUrl: '/images/gallery-studio.jpg' }, { id: 'g4', title: 'Culinary class', category: 'TRAINING', tall: false, imageUrl: '/images/gallery-chef.jpg' },
     { id: 'g5', title: 'Packed spices ready for market', category: 'SPICES', tall: true, imageUrl: '/images/gallery-spice-shop.jpg' }, { id: 'g6', title: 'Bridal makeup practice', category: 'TRAINING', tall: true, imageUrl: '/images/gallery-makeup.jpg' },
     { id: 'g7', title: 'Finished garments', category: 'GARMENTS', tall: false, imageUrl: '/images/gallery-fabric.jpg' }, { id: 'g8', title: 'Graduation day', category: 'EVENTS', tall: false, imageUrl: '/images/gallery-graduation.jpg' },

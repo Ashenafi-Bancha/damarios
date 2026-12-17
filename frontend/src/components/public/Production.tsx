@@ -37,7 +37,7 @@ function DivisionCard({ division, products }: { division: Division; products: Pr
   const sizes = Array.from(new Set(products.flatMap((p) => p.packSizes.split('·').map((s) => s.trim())).filter(Boolean)));
   return (
     <article className="flex flex-col overflow-hidden rounded-[10px] bg-white">
-      <Photo src={spice ? '/images/spices.jpg' : '/images/garments.jpg'} label={spice ? tx('Bowls of colourful ground spices', 'በሳህን የተቀመጡ ባለቀለም የተፈጩ ቅመሞች') : tx('Tailor smiling at his sewing machine', 'በስፌት ማሽኑ ላይ ፈገግ ያለ ልብስ ሰፊ')} sizes="(min-width: 1024px) 50vw, 100vw" className="h-[260px] md:h-[320px]" />
+      <Photo src={spice ? '/images/spices.jpg' : '/images/damarios-garment-production-center01.jpg'} label={spice ? tx('Bowls of colourful ground spices', 'በሳህን የተቀመጡ ባለቀለም የተፈጩ ቅመሞች') : tx('Rows of modern sewing machines on a bright garment production floor', 'በብሩህ የአልባሳት ማምረቻ ክፍል ውስጥ የተደረደሩ ዘመናዊ የስፌት ማሽኖች')} sizes="(min-width: 1024px) 50vw, 100vw" className="h-[260px] md:h-[320px]" />
       <div className="flex flex-1 flex-col gap-3.5 p-7 md:p-[34px]">
         <span className={clsx('text-xs font-semibold tracking-[.2em]', spice ? 'text-[#8A3B0A]' : 'text-teal')}>{spice ? tx('SPICE PRODUCTION', 'የቅመማ ቅመም ምርት') : tx('GARMENT PRODUCTION', 'የአልባሳት ምርት')}</span>
         <h3 className="font-serif text-[32px] font-medium leading-tight md:text-[38px]">{block.headline}</h3>

@@ -45,10 +45,16 @@ export function Vision() {
             </div>
           </Reveal>
           <Reveal delay={0.1} className="relative min-w-0 flex-[1_1_340px]">
-            <div className="relative mx-auto aspect-[506/590] w-full max-w-[440px] overflow-hidden rounded-lg">
-              <Image src="/images/shimena-loom.jpg" alt={tx('Handwoven fabric with a pink pattern on a wooden loom', 'በእንጨት የሽመና መሣሪያ ላይ ሮዝ ጥለት ያለው የእጅ ሽመና ጨርቅ')} fill sizes="(min-width: 1024px) 440px, 90vw" className="object-cover" />
+            {/* From the loom to the runway: the handwoven cloth, and a modern design that carries its pattern. */}
+            <div className="relative mx-auto w-full max-w-[460px] pb-14 pr-16 sm:pr-24">
+              <div className="relative aspect-[506/590] w-full overflow-hidden rounded-lg">
+                <Image src="/images/shimena-loom.jpg" alt={tx('Handwoven fabric with a pink pattern on a wooden loom', 'በእንጨት የሽመና መሣሪያ ላይ ሮዝ ጥለት ያለው የእጅ ሽመና ጨርቅ')} fill sizes="(min-width: 1024px) 380px, 80vw" className="object-cover" />
+              </div>
+              <div className="absolute bottom-0 right-0 aspect-[524/720] w-[46%] overflow-hidden rounded-lg border-4 border-ink shadow-2xl">
+                <Image src="/images/cultural-design-in-fashion.jpg" alt={tx('A modern white outfit trimmed with a traditional Ethiopian woven pattern', 'በባህላዊ የኢትዮጵያ ሽመና ጥለት ያጌጠ ዘመናዊ ነጭ አልባሳት')} fill sizes="(min-width: 1024px) 210px, 40vw" className="object-cover" />
+              </div>
             </div>
-            <p className="mx-auto mt-3 max-w-[440px] text-sm text-muted-dark">{tx('On the loom: Ethiopian handweaving, the heart of the Damario’s collection.', 'በሽመና መሣሪያው ላይ፦ የዳማሪዮስ ስብስብ ልብ የሆነው የኢትዮጵያ የእጅ ሽመና።')}</p>
+            <p className="mx-auto mt-3 max-w-[460px] text-sm text-muted-dark">{tx('From the loom to modern fashion: Ethiopian handweaving, the heart of the Damario’s collection.', 'ከሽመና መሣሪያ ወደ ዘመናዊ ፋሽን፦ የዳማሪዮስ ስብስብ ልብ የሆነው የኢትዮጵያ የእጅ ሽመና።')}</p>
           </Reveal>
         </div>
 

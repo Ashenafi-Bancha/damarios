@@ -146,7 +146,7 @@ async function siteStarter() {
     { title: '[First export shipment / market fair]', kind: 'Production', body: '[Details.]', date: new Date(Date.now() - 45 * day), imageUrl: '/images/news-market.jpg' },
   ] });
   await prisma.galleryItem.createMany({ data: [
-    { title: 'Garment production line', category: 'GARMENTS', tall: true, imageUrl: '/images/gallery-tailor.jpg' }, { title: 'Spice cleaning & grinding', category: 'SPICES', imageUrl: '/images/gallery-chili.jpg' },
+    { title: 'Garment production line', category: 'GARMENTS', tall: true, imageUrl: '/images/damarios-garment-production-center02.jpg' }, { title: 'Spice cleaning & grinding', category: 'SPICES', imageUrl: '/images/gallery-chili.jpg' },
     { title: 'Fashion students at work', category: 'TRAINING', imageUrl: '/images/gallery-studio.jpg' }, { title: 'Culinary class', category: 'TRAINING', imageUrl: '/images/gallery-chef.jpg' },
     { title: 'Packed spices ready for market', category: 'SPICES', tall: true, imageUrl: '/images/gallery-spice-shop.jpg' }, { title: 'Bridal makeup practice', category: 'TRAINING', tall: true, imageUrl: '/images/gallery-makeup.jpg' },
     { title: 'Finished garments', category: 'GARMENTS', imageUrl: '/images/gallery-fabric.jpg' }, { title: 'Graduation day', category: 'EVENTS', imageUrl: '/images/gallery-graduation.jpg' },

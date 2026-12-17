@@ -30,7 +30,8 @@ function Silk() {
 
   return (
     <mesh ref={mesh} geometry={geo} rotation={[-0.08, -0.35, 0.12]}>
-      <meshPhysicalMaterial color="#1767C2" roughness={0.32} metalness={0.25} sheen={1} sheenColor="#DCEBFF" sheenRoughness={0.4} clearcoat={0.4} side={THREE.DoubleSide} />
+      {/* Sheer, so the production floor photo behind the hero shows through the cloth. */}
+      <meshPhysicalMaterial color="#1767C2" roughness={0.32} metalness={0.25} sheen={1} sheenColor="#DCEBFF" sheenRoughness={0.4} clearcoat={0.4} transparent opacity={0.42} depthWrite={false} side={THREE.DoubleSide} />
     </mesh>
   );
 }

@@ -45,10 +45,15 @@ export default function Hero() {
 
   return (
     <section aria-label={tx('Welcome', 'እንኳን ደህና መጡ')} className="dark relative overflow-hidden bg-ink text-white">
+      {/* A garment production floor behind everything, toned navy so the text stays easy to read. */}
+      <Image src="/images/damarios-garment-production-center03.jpg" alt="" fill priority sizes="100vw" className="object-cover object-center opacity-90" />
+      <div className="pointer-events-none absolute inset-0 bg-[#062B57]/35 mix-blend-multiply" />
       <div className="pointer-events-none absolute inset-y-0 right-0 w-full bg-[radial-gradient(ellipse_at_85%_30%,rgba(96,165,250,.35),transparent_55%)] opacity-90 lg:w-[55%]">
         {!reduce && use3D && <Hero3D />}
       </div>
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/20" />
+      {/* Dark on the text side (left on wide screens, everywhere on phones), the photo clear on the right. */}
+      <div className="pointer-events-none absolute inset-0 bg-ink/75 md:bg-transparent md:bg-gradient-to-r md:from-ink md:from-25% md:via-ink/70 md:to-ink/5" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink from-5% via-transparent via-40% to-ink/30" />
 
       <div className="wrap relative pb-20 pt-16 md:pb-24 md:pt-20">
         <div className="mb-12 flex flex-wrap items-end gap-x-16 gap-y-8 md:mb-14">
@@ -97,7 +102,7 @@ export default function Hero() {
 
         <div className="grid gap-5 md:grid-cols-3">
           <a href="#production" className={'group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-[10px] p-7 text-white transition-transform duration-300 hover:-translate-y-1 md:min-h-[340px] md:p-8 ' + fade(0.75).className} style={fade(0.75).style}>
-            <Image src="/images/hero-production.jpg" alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+            <Image src="/images/damarios-garment-production-center02.jpg" alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
             <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/10" />
             <span className="relative text-xs font-semibold tracking-widest2 text-gold">01 · {am ? t.production : t.production.toUpperCase()}</span>
             <span className="relative mb-3 mt-2.5 font-serif text-[38px] leading-none md:text-[42px]">{tx('Garment production', 'የአልባሳት ምርት')}</span>
