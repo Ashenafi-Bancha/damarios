@@ -26,6 +26,7 @@ const config: Config = {
         rise: { from: { transform: 'translateY(110%)' }, to: { transform: 'translateY(0)' } },
         draw: { from: { transform: 'scaleX(0)' }, to: { transform: 'scaleX(1)' } },
         fadeup: { from: { opacity: '0', transform: 'translateY(16px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
+        kenburns: { from: { transform: 'scale(1.02)' }, to: { transform: 'scale(1.14)' } },
       },
       animation: {
         marquee: 'marquee 38s linear infinite',
@@ -33,6 +34,8 @@ const config: Config = {
         rise: 'rise .9s cubic-bezier(.22,1,.36,1) both',
         draw: 'draw 1.4s cubic-bezier(.22,1,.36,1) both',
         fadeup: 'fadeup .8s cubic-bezier(.22,1,.36,1) both',
+        // The slow zoom on the hero background photos (a little longer than one slide, so it never stops on screen).
+        kenburns: 'kenburns 9.5s ease-out both',
       },
     },
   },
