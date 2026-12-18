@@ -1,7 +1,7 @@
 /** Product categories for the shop (the same list as the admin catalog), with their photo and Amharic name. */
 export const CATEGORIES = [
   { id: 'Men’s Wear', am: 'የወንዶች አልባሳት', image: '/images/collection/collection-2.jpg', blurb: 'Shirts, trousers and everyday wear', blurbAm: 'ሸሚዝ፣ ሱሪ እና የዕለት ልብስ' },
-  { id: 'Women’s Wear', am: 'የሴቶች አልባሳት', image: '/images/wolaita-dinguza.jpg', blurb: 'Dresses and modern cuts with heritage weaves', blurbAm: 'ቀሚሶች እና ዘመናዊ ቅዶች ከባህላዊ ሽመና ጋር' },
+  { id: 'Women’s Wear', am: 'የሴቶች አልባሳት', image: '/images/collection/wolaita-dinguza.jpg', blurb: 'Dresses and modern cuts with heritage weaves', blurbAm: 'ቀሚሶች እና ዘመናዊ ቅዶች ከባህላዊ ሽመና ጋር' },
   { id: 'Children’s Wear', am: 'የልጆች አልባሳት', image: '/images/collection/collection-5.jpg', blurb: 'Comfortable sets for every occasion', blurbAm: 'ለሁሉም አጋጣሚ ምቹ ልብሶች' },
   { id: 'Corporate Wear', am: 'የድርጅት አልባሳት', image: '/images/collection/collection-3.jpg', blurb: 'Blazers, shirts and staff uniforms', blurbAm: 'ኮት፣ ሸሚዝ እና የሠራተኞች ዩኒፎርም' },
   { id: 'School Uniforms', am: 'የትምህርት ቤት ዩኒፎርም', image: '/images/collection/collection-4.jpg', blurb: 'Durable uniforms with school badges', blurbAm: 'ጠንካራ ዩኒፎርሞች ከትምህርት ቤት ዓርማ ጋር' },
