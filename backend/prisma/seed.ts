@@ -16,11 +16,14 @@ import bcrypt from 'bcryptjs';
 import { PrismaClient, Role, TrainingDept } from '@prisma/client';
 import { DEFAULT_PERMISSIONS } from '../src/lib/modules';
 
+/** The first hero headline: replaced by the new positioning unless it was edited in the admin. */
+const OLD_HERO = { en: 'Heritage we *weave*. Skills we *pass on*.', am: 'ቅርሳችንን *እንሸምናለን*። ክህሎትን *እናስተላልፋለን*።' };
+
 const prisma = new PrismaClient();
 
 /** Website text for each section. Words between *stars* show in gold italics. */
 const CONTENT: Record<string, [string, string]> = {
-  hero: ['Heritage we *weave*. Skills we *pass on*.', 'Damario’s Apparel Hub makes quality garments for local and international markets, trains young people in fashion design, culinary arts and beautification, and connects skilled graduates with jobs in Ethiopia and abroad.'],
+  hero: ['Creating quality *garments*. Building *skills*. Empowering *opportunities*.', 'A garment manufacturing and skills development hub in Wolaita Sodo, Ethiopia, connecting production, innovation, markets and opportunity.'],
   about: ['Ethiopian weaving, *made modern*.', 'Ethiopia has a rich weaving heritage and a great potential that is still largely untapped. Damario’s Apparel Hub was founded to take this beautiful, overlooked handcraft to a higher level by blending it with modern design. Working with the natural talent and skill of local weavers, we make quality products that meet today’s fashion, and our training center passes these skills on to the next generation. Our work keeps our cultural heritage alive, creates better jobs and income for our artisans, and carries Ethiopia’s name onto the international stage.'],
   vision: ['From the loom *to the world*.', 'Our vision is to transform Ethiopia’s under-valued weaving sector into a modern, high-quality creative industry that is ready for the international market.'],
   workwear: ['Made to order, *any complexity*.', 'We specialize in custom-made garments of any complexity, from everyday workwear to specialist uniforms, produced to order for businesses and institutions.'],
@@ -44,7 +47,7 @@ const CONTENT: Record<string, [string, string]> = {
 
 /** The same sections in Amharic. Sections left out here show in English. */
 const CONTENT_AM: Record<string, [string, string]> = {
-  hero: ['ቅርሳችንን *እንሸምናለን*። ክህሎትን *እናስተላልፋለን*።', 'ዳማሪዮስ አፓረል ሀብ ለአገር ውስጥ እና ለዓለም አቀፍ ገበያ ጥራት ያላቸው አልባሳትን ያመርታል፣ ወጣቶችን በፋሽን ዲዛይን፣ በምግብ ዝግጅት እና በውበት ሙያ ያሠለጥናል፣ እንዲሁም የሠለጠኑ ምሩቃንን በኢትዮጵያ እና በውጭ አገር ካሉ ሥራዎች ጋር ያገናኛል።'],
+  hero: ['ጥራት ያላቸው *አልባሳትን* እንሠራለን። *ክህሎትን* እንገነባለን። *ዕድሎችን* እንፈጥራለን።', 'በወላይታ ሶዶ የሚገኝ የአልባሳት ማምረቻ እና የክህሎት ልማት ማዕከል፤ ምርትን፣ ፈጠራን፣ ገበያን እና ዕድልን ያገናኛል።'],
   about: ['ስለ ዳማሪዮስ', 'ኢትዮጵያ በሽመና ጥበብ እጅግ የበለፀገ ታሪክ እና በብዙዎች ዘንድ ያልተነካ ትልቅ እምቅ ሀብት አላት። የእኛ አላማ ይህንን ብዙ ትኩረት ያልተሰጠውን፣ ነገር ግን እጅግ ውብ የሆነውን የእጅ ጥበብ ስራ ከዘመናዊ የዲዛይን ጥበብ ጋር በማዋሃድ ወደ ላቀ ደረጃ ማሳደግ ነው። የአገር ውስጥ ሸማኞችን የተፈጥሮ ታለንት እና ክህሎት በመጠቀም፣ ጥራቱን የጠበቀና የወቅቱን የፋሽን ፍላጎት የሚያሟላ ምርት ለገበያ እናቀርባለን። ይህ ስራ የባህል እሴታችንን ጠብቆ ማቆየት ብቻ ሳይሆን፣ ለባለሙያዎቻችን የተሻለ የስራ እድል እና ገቢ የሚፈጥር፣ እንዲሁም የሀገራችንን ስም በአለም አቀፍ መድረክ የሚያስጠራ የፈጠራ ስራ ነው።'],
   vision: ['ራዕያችን', 'ራዕያችን በኢትዮጵያ በዝቅተኛ ደረጃ የሚታየውን የሽመና ዘርፍ ወደ ዘመናዊ፣ ከፍተኛ ጥራት ያለው እና ለአለም አቀፍ ገበያ የሚመጥን የፈጠራ ኢንዱስትሪ መለወጥ ነው።'],
   workwear: ['በትዕዛዝ የሚሠራ፣ *ውስብስብነቱ ምንም ይሁን*።', 'ውስብስብነታቸው ምንም ቢሆን በትዕዛዝ የሚሠሩ አልባሳትን እናመርታለን፤ ከዕለት ተዕለት የሥራ ልብስ እስከ ልዩ ዩኒፎርሞች ለድርጅቶችና ለተቋማት በትዕዛዝ እናዘጋጃለን።'],
@@ -107,10 +110,12 @@ async function base() {
 
   for (const [section, [headline, body]] of Object.entries(CONTENT)) {
     await prisma.siteContent.upsert({ where: { section_lang: { section, lang: 'en' } }, update: {}, create: { section, lang: 'en', headline, body } });
+    if (section === 'hero') await prisma.siteContent.updateMany({ where: { section, lang: 'en', headline: OLD_HERO.en }, data: { headline, body } });
   }
   // Amharic: added only where a section has no Amharic text yet, so edits made in the admin are kept.
   for (const [section, [headline, body]] of Object.entries(CONTENT_AM)) {
     await prisma.siteContent.upsert({ where: { section_lang: { section, lang: 'am' } }, update: {}, create: { section, lang: 'am', headline, body } });
+    if (section === 'hero') await prisma.siteContent.updateMany({ where: { section, lang: 'am', headline: OLD_HERO.am }, data: { headline, body } });
   }
   console.log(`Owner account: ${email}`);
 }

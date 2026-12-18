@@ -6,9 +6,10 @@ import BrandLogo from '@/components/BrandLogo';
 import { usePathname, useRouter } from 'next/navigation';
 import clsx from 'clsx';
 import {
-  Bell, Boxes, BriefcaseBusiness, ExternalLink, Factory, Gauge, Globe, GraduationCap, LogOut, Menu, Settings, ShieldCheck, Shirt,
-  ShoppingBag, Sparkles, UserRound, Users, Wallet, X,
+  BarChart3, Boxes, BriefcaseBusiness, ClipboardCheck, ClipboardList, Cog, ExternalLink, Factory, FileText, FlaskConical, Gauge, Globe, GraduationCap, LogOut, Menu,
+  Receipt, School, Settings, ShieldCheck, Shirt, ShoppingBag, ShoppingCart, Sparkles, Tags, Truck, UserRound, Users, Wallet, X,
 } from 'lucide-react';
+import NotificationBell from './NotificationBell';
 import { DEMO, DEMO_SAVE_MESSAGE } from '@/lib/demo';
 import { api } from '@/lib/api';
 import { etDateAm, gcDate } from '@/lib/format';
@@ -18,28 +19,52 @@ const MeCtx = createContext<Me | null>(null);
 export const useMe = () => useContext(MeCtx);
 
 const NAV: { group: string; items: { href: string; label: string; module: string; Icon: typeof Gauge }[] }[] = [
-  { group: 'Overview', items: [{ href: '/admin', label: 'Dashboard', module: 'dashboard', Icon: Gauge }] },
-  { group: 'Sales', items: [
-    { href: '/admin/orders', label: 'Orders', module: 'orders', Icon: ShoppingBag },
+  { group: 'Overview', items: [
+    { href: '/admin', label: 'Dashboard', module: 'dashboard', Icon: Gauge },
+    { href: '/admin/reports', label: 'Reports', module: 'reports', Icon: BarChart3 },
+  ] },
+  { group: 'Sales & customers', items: [
+    { href: '/admin/orders', label: 'Orders & inquiries', module: 'orders', Icon: ShoppingBag },
+    { href: '/admin/quotations', label: 'Quotations', module: 'orders', Icon: FileText },
     { href: '/admin/customers', label: 'Customers', module: 'customers', Icon: UserRound },
   ] },
-  { group: 'Production', items: [
-    { href: '/admin/production', label: 'Garments & spices', module: 'production', Icon: Factory },
-    { href: '/admin/inventory', label: 'Inventory', module: 'inventory', Icon: Boxes },
+  { group: 'Manufacturing', items: [
+    { href: '/admin/catalog', label: 'Catalog & BOM', module: 'catalog', Icon: Tags },
+    { href: '/admin/manufacturing', label: 'Production orders', module: 'production', Icon: Factory },
+    { href: '/admin/quality', label: 'Quality control', module: 'quality', Icon: ClipboardCheck },
+    { href: '/admin/production', label: 'Lines & output', module: 'production', Icon: ClipboardList },
     { href: '/admin/fashion', label: 'Designs & events', module: 'fashion', Icon: Sparkles },
   ] },
-  { group: 'Training center', items: [{ href: '/admin/training', label: 'Classes & students', module: 'training', Icon: GraduationCap }] },
-  { group: 'People', items: [
+  { group: 'Supply chain', items: [
+    { href: '/admin/inventory', label: 'Inventory', module: 'inventory', Icon: Boxes },
+    { href: '/admin/procurement', label: 'Procurement', module: 'procurement', Icon: ShoppingCart },
+    { href: '/admin/dispatch', label: 'Dispatch & delivery', module: 'dispatch', Icon: Truck },
+  ] },
+  { group: 'Skills & youth', items: [
+    { href: '/admin/training', label: 'Training center', module: 'training', Icon: GraduationCap },
+    { href: '/admin/classroom', label: 'Classroom & graduates', module: 'training', Icon: School },
+  ] },
+  { group: 'People & finance', items: [
     { href: '/admin/employees', label: 'Employees & payroll', module: 'employees', Icon: Users },
     { href: '/admin/recruitment', label: 'Recruitment', module: 'recruitment', Icon: BriefcaseBusiness },
+    { href: '/admin/finance', label: 'Finance', module: 'finance', Icon: Wallet },
+    { href: '/admin/invoices', label: 'Invoices & costing', module: 'finance', Icon: Receipt },
+    { href: '/admin/assets', label: 'Assets & machines', module: 'assets', Icon: Cog },
   ] },
-  { group: 'Business', items: [
-    { href: '/admin/finance', label: 'Finance & reports', module: 'finance', Icon: Wallet },
+  { group: 'System', items: [
     { href: '/admin/website', label: 'Website content', module: 'website', Icon: Globe },
     { href: '/admin/users', label: 'Users & roles', module: 'users', Icon: ShieldCheck },
     { href: '/admin/settings', label: 'Settings', module: 'settings', Icon: Settings },
+    { href: '/admin/demo', label: 'Demo center', module: 'demo', Icon: FlaskConical },
   ] },
 ];
+
+const ROLE_NAME: Record<string, string> = {
+  OWNER: 'Super administrator', GENERAL_MANAGER: 'General manager', SALES_MANAGER: 'Sales manager', SALES_OFFICER: 'Sales officer', PRODUCTION_MANAGER: 'Production manager',
+  PRODUCTION_SUPERVISOR: 'Production supervisor', INVENTORY_MANAGER: 'Inventory manager', PROCUREMENT_OFFICER: 'Procurement officer', QUALITY_CONTROLLER: 'Quality controller',
+  FINANCE_OFFICER: 'Finance officer', HR_MANAGER: 'HR manager', TRAINING_MANAGER: 'Training manager', TRAINER: 'Trainer', WAREHOUSE_OFFICER: 'Warehouse officer',
+};
+export const roleName = (r: string) => ROLE_NAME[r] ?? r.charAt(0) + r.slice(1).toLowerCase().replace(/_/g, ' ');
 
 function RedirectTo({ href }: { href: string }) {
   const router = useRouter();
@@ -72,7 +97,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   if (!me) return <div className="flex min-h-screen items-center justify-center bg-paper text-muted">Loading the admin panel…</div>;
 
   const can = (m: string) => me.role === 'OWNER' || me.modules.includes(m);
-  const active = (href: string) => (href === '/admin' ? pathname === '/admin' : pathname.startsWith(href));
+  const active = (href: string) => (href === '/admin' ? pathname === '/admin' : pathname === href || pathname.startsWith(href + '/'));
   const logout = async () => { await api('/auth/logout', { method: 'POST' }).catch(() => {}); router.push('/admin/login'); };
   const current = NAV.flatMap((g) => g.items).filter((i) => active(i.href)).pop();
   const allowedHere = !current || can(current.module);
@@ -85,7 +110,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         <Link href="/admin" className="flex items-center gap-2.5">
           <span className="flex flex-col gap-1">
             <BrandLogo tone="dark" size="sm" short />
-            <span className="text-xs">Admin panel</span>
+            <span className="text-xs">Enterprise platform</span>
           </span>
         </Link>
         <button type="button" onClick={() => setNavOpen(false)} aria-label="Close menu" className="flex h-10 w-10 items-center justify-center rounded-lg lg:hidden"><X className="h-5 w-5" /></button>
@@ -131,10 +156,10 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                 <span className="font-ethiopic font-medium">{etDateAm(new Date())}</span>
                 <span className="text-muted">{gcDate(new Date())}</span>
               </div>
-              <Link href="/admin/orders?tab=requests" aria-label="Website requests" className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-[#C9D5E8] hover:bg-paper"><Bell className="h-5 w-5" /></Link>
+              <NotificationBell />
               <Link href="/admin/account" title="My account" className="flex items-center gap-2.5 rounded-[10px] pr-1.5 hover:bg-paper">
                 <span className="flex h-[38px] w-[38px] items-center justify-center rounded-full bg-gold-admin font-semibold">{me.name.charAt(0).toUpperCase()}</span>
-                <span className="hidden flex-col text-[13px] leading-tight md:flex"><span className="font-semibold">{me.name}</span><span className="capitalize text-muted">{me.role.toLowerCase()}</span></span>
+                <span className="hidden flex-col text-[13px] leading-tight md:flex"><span className="font-semibold">{me.name}</span><span className="text-muted">{roleName(me.role)}</span></span>
               </Link>
               <button type="button" onClick={logout} aria-label="Log out" title="Log out" className="flex h-10 w-10 items-center justify-center rounded-[10px] hover:bg-paper"><LogOut className="h-5 w-5" /></button>
             </div>

@@ -7,7 +7,7 @@ import { ah, HttpError } from '../../lib/http';
 import { requireModule } from '../../lib/auth';
 import { crud } from '../../lib/crud';
 import { logActivity } from '../../lib/activity';
-import { MODULES } from '../../lib/modules';
+import { APPROVAL_KEYS, APPROVAL_LABEL, DEFAULT_APPROVERS, MODULES, PORTAL_ROLES, ROLE_LABEL } from '../../lib/modules';
 import { etPeriod } from '../../lib/ethiopian';
 import { imageUploadRoute } from '../uploads';
 import { email, imageUrl, strongPassword, nullableEmail, nullablePhone, nullableText, optionalDate, optionalPhone, text } from '../../lib/validate';
@@ -126,15 +126,21 @@ const users = requireModule('users');
 const ownerOnly = (req: { user?: { role: Role } }) => {
   if (req.user?.role !== 'OWNER') throw new HttpError(403, 'Only the owner can manage accounts and permissions');
 };
+const staffRole = z.nativeEnum(Role).refine((x) => !PORTAL_ROLES.includes(x), 'Customer and student accounts are made from their own records');
 const publicUser = { id: true, name: true, email: true, phone: true, role: true, active: true, lastActiveAt: true, createdAt: true };
 
 r.get('/users', users, ah(async (_req, res) => {
-  res.json(await prisma.user.findMany({ select: publicUser, orderBy: { createdAt: 'asc' } }));
+  res.json(await prisma.user.findMany({ select: { ...publicUser, isDemo: true }, orderBy: { createdAt: 'asc' } }));
+}));
+
+/** Role names for the admin screens. */
+r.get('/roles', ah(async (_req, res) => {
+  res.json(Object.entries(ROLE_LABEL).map(([id, label]) => ({ id, label, portal: PORTAL_ROLES.includes(id as Role) })));
 }));
 
 r.post('/users', users, ah(async (req, res) => {
   ownerOnly(req);
-  const data = z.object({ name: text(2, 120), email, phone: optionalPhone, role: z.nativeEnum(Role), password: strongPassword }).parse(req.body);
+  const data = z.object({ name: text(2, 120), email, phone: optionalPhone, role: staffRole, password: strongPassword }).parse(req.body);
   const user = await prisma.user.create({
     data: { name: data.name, email: data.email, phone: data.phone, role: data.role, passwordHash: await bcrypt.hash(data.password, 12) },
     select: publicUser,
@@ -145,7 +151,7 @@ r.post('/users', users, ah(async (req, res) => {
 
 r.patch('/users/:id', users, ah(async (req, res) => {
   ownerOnly(req);
-  const data = z.object({ name: text(2, 120), phone: nullablePhone, role: z.nativeEnum(Role), active: z.boolean(), password: strongPassword }).partial().parse(req.body);
+  const data = z.object({ name: text(2, 120), phone: nullablePhone, role: staffRole, active: z.boolean(), password: strongPassword }).partial().parse(req.body);
   const target = await prisma.user.findUniqueOrThrow({ where: { id: req.params.id } });
   if (target.role === 'OWNER' && ((data.role && data.role !== 'OWNER') || data.active === false)) {
     const owners = await prisma.user.count({ where: { role: 'OWNER', active: true } });
@@ -165,12 +171,12 @@ r.patch('/users/:id', users, ah(async (req, res) => {
 
 r.get('/permissions', users, ah(async (_req, res) => {
   const rows = await prisma.rolePermission.findMany();
-  res.json({ modules: MODULES, roles: Object.values(Role).filter((x) => x !== 'OWNER'), granted: rows.map((x) => `${x.role}|${x.module}`) });
+  res.json({ modules: MODULES, roles: Object.values(Role).filter((x) => x !== 'OWNER' && !PORTAL_ROLES.includes(x)), labels: ROLE_LABEL, granted: rows.map((x) => `${x.role}|${x.module}`) });
 }));
 
 r.put('/permissions', users, ah(async (req, res) => {
   ownerOnly(req);
-  const { role, module, allowed } = z.object({ role: z.nativeEnum(Role).refine((x) => x !== 'OWNER'), module: z.enum(MODULES), allowed: z.boolean() }).parse(req.body);
+  const { role, module, allowed } = z.object({ role: staffRole.refine((x) => x !== 'OWNER'), module: z.enum(MODULES), allowed: z.boolean() }).parse(req.body);
   if (allowed) await prisma.rolePermission.upsert({ where: { role_module: { role, module } }, update: {}, create: { role, module } });
   else await prisma.rolePermission.deleteMany({ where: { role, module } });
   logActivity(req, `${allowed ? 'gave' : 'removed'} ${module} access for ${role.toLowerCase()}`, 'permission');
@@ -205,8 +211,34 @@ const SETTINGS = {
   calendar: z.object({ main: z.enum(['ethiopian', 'gregorian']), showGregorian: z.boolean(), adminLanguage: z.enum(['en', 'am']).default('en') }),
   payments: z.object({ telebirr: z.string().max(60).default(''), cbeBirr: z.string().max(60).default(''), bank: z.string().max(200).default(''), depositPercent: z.coerce.number().min(0).max(100).default(50) }),
   notifications: z.record(z.boolean()),
+  approvals: z.record(z.enum(APPROVAL_KEYS), z.array(staffRole).max(30)),
 } as const;
 const SETTING_KEYS = Object.keys(SETTINGS) as (keyof typeof SETTINGS)[];
+
+/** Who approves what (Settings → Approvals). */
+r.get('/approvals', requireModule('settings'), ah(async (_req, res) => {
+  const row = await prisma.setting.findUnique({ where: { key: 'approvals' } });
+  const saved = (row?.value ?? {}) as Record<string, string[]>;
+  res.json(APPROVAL_KEYS.map((key) => ({ key, label: APPROVAL_LABEL[key], roles: saved[key] ?? DEFAULT_APPROVERS[key] })));
+}));
+
+/** Gives a student or customer a portal login (or a new password). */
+r.post('/portal-access', ah(async (req, res) => {
+  const d = z.object({ kind: z.enum(['student', 'customer']), id: z.string().min(1).max(40), email, password: strongPassword }).parse(req.body);
+  const moduleName = d.kind === 'student' ? 'training' : 'customers';
+  await new Promise<void>((resolve, reject) => requireModule(moduleName)(req, res, (e?: unknown) => (e ? reject(e) : resolve())));
+  const record = d.kind === 'student' ? await prisma.student.findUniqueOrThrow({ where: { id: d.id } }) : await prisma.customer.findUniqueOrThrow({ where: { id: d.id } });
+  const link = d.kind === 'student' ? { studentId: record.id } : { customerId: record.id };
+  const existing = await prisma.user.findFirst({ where: link });
+  const other = await prisma.user.findUnique({ where: { email: d.email } });
+  if (other && other.id !== existing?.id) throw new HttpError(409, 'Another account already uses this email');
+  const passwordHash = await bcrypt.hash(d.password, 12);
+  const user = existing
+    ? await prisma.user.update({ where: { id: existing.id }, data: { email: d.email, passwordHash, active: true, sessionVersion: { increment: 1 } }, select: publicUser })
+    : await prisma.user.create({ data: { name: record.name, email: d.email, role: d.kind === 'student' ? 'STUDENT' : 'CUSTOMER', passwordHash, isDemo: record.isDemo, ...link }, select: publicUser });
+  logActivity(req, `gave ${record.name} portal access`, 'user', user.id);
+  res.status(existing ? 200 : 201).json(user);
+}));
 
 r.get('/settings', requireModule('settings'), ah(async (_req, res) => {
   const rows = await prisma.setting.findMany();

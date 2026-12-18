@@ -7,6 +7,13 @@ without rebuilding what exists.
 This document explains how the system is put together, the rules every module follows, how to add a module, and the
 phased roadmap with what is already built.
 
+
+> **Platform update (December 2026).** The site is now multi-page with customer and student portals, and the admin
+> covers the full manufacturing ERP: quotations, catalog and bill of materials, production orders, quality, procurement,
+> dispatch, invoices and costing, assets, classroom and placement, reports, approvals and a demo center.
+> The business rules live in `backend/src/lib/workflow.ts`. See **PLATFORM.md** for the modules, workflows, demo
+> access, database changes, limitations and next phases.
+
 ---
 
 ## 1. The big picture

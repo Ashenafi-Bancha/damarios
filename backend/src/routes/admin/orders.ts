@@ -8,14 +8,16 @@ import { logActivity } from '../../lib/activity';
 import { notifyTelegram } from '../../lib/telegram';
 import { ORDER_CODE, withNextCode } from '../../lib/codes';
 import { isOrderType } from '../../lib/requests';
+import { requireApprover } from '../../lib/approvals';
+import { releaseMaterials, releaseOrderStock, settleInvoices } from '../../lib/workflow';
 import { int, money, nullableDate, nullableId, nullableText, positiveMoney, queryEnum, text } from '../../lib/validate';
 
 const r = Router();
 const guard = requireModule('orders');
 
 const STAGE_LABEL: Record<OrderStage, string> = {
-  NEW: 'New', QUOTED: 'Quoted', SAMPLE: 'Sample', IN_PRODUCTION: 'In production',
-  QUALITY_CHECK: 'Quality check', READY: 'Ready', DELIVERED: 'Delivered', CANCELLED: 'Cancelled',
+  NEW: 'New', QUOTED: 'Quoted', CONFIRMED: 'Confirmed', SAMPLE: 'Sample', IN_PRODUCTION: 'In production',
+  QUALITY_CHECK: 'Quality check', READY: 'Ready', DISPATCHED: 'Dispatched', DELIVERED: 'Delivered', CANCELLED: 'Cancelled',
 };
 
 const orderSchema = z.object({
@@ -31,7 +33,7 @@ const orderSchema = z.object({
   notes: z.string().max(5000).default(''),
 });
 
-const withTotals = { customer: true, payments: { orderBy: { date: 'desc' as const } }, events: { orderBy: { createdAt: 'asc' as const } } };
+const withTotals = { customer: true, lines: true, payments: { orderBy: { date: 'desc' as const } }, events: { orderBy: { createdAt: 'asc' as const } } };
 
 function shape<T extends { total: unknown; payments: { amount: unknown; kind: string }[] }>(o: T) {
   const paid = o.payments.filter((p) => p.kind === 'INCOME').reduce((s, p) => s + Number(p.amount), 0);
@@ -95,6 +97,7 @@ r.post('/:id/payments', guard, ah(async (req, res) => {
     method: z.nativeEnum(PayMethod),
     note: z.string().max(200).default(''),
   }).parse(req.body);
+  await requireApprover(req, 'payment');
   const order = await prisma.order.findUniqueOrThrow({ where: { id: req.params.id } });
   if (order.stage === 'CANCELLED') throw new HttpError(400, 'This order is cancelled');
   const amountText = amount.toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -102,6 +105,7 @@ r.post('/:id/payments', guard, ah(async (req, res) => {
     prisma.transaction.create({ data: { kind: 'INCOME', source: 'ORDER', category: 'Order payment', amount, method, orderId: order.id, description: [`Payment · ${order.code} ${order.title}`, note].filter(Boolean).join(' · ').slice(0, 300) } }),
     prisma.orderEvent.create({ data: { orderId: order.id, text: `Payment of ETB ${amountText} received (${method.replace('_', ' ')})${note ? ` · ${note}` : ''}` } }),
   ]);
+  await prisma.$transaction((tx) => settleInvoices(tx, order.id));
   logActivity(req, `recorded ETB ${amountText} payment for ${order.code}`, 'order', order.id);
   notifyTelegram('payment', `Payment received: ETB ${amountText} for ${order.code} (${method.replace('_', ' ')}).`);
   res.status(201).json(shape(await prisma.order.findUniqueOrThrow({ where: { id: order.id }, include: withTotals })));
@@ -111,7 +115,14 @@ r.post('/:id/payments', guard, ah(async (req, res) => {
 r.delete('/:id', guard, ah(async (req, res) => {
   const before = await prisma.order.findUniqueOrThrow({ where: { id: req.params.id } });
   if (before.stage !== 'CANCELLED') {
-    const order = await prisma.order.update({ where: { id: before.id }, data: { stage: 'CANCELLED', events: { create: { text: `Cancelled by ${req.user!.name}` } } } });
+    if (before.stage === 'DELIVERED') throw new HttpError(400, 'Delivered orders can’t be cancelled. Record a return in Dispatch instead.');
+    const order = await prisma.$transaction(async (tx) => {
+      // Finished goods held for it and materials reserved for its production go back to stock.
+      await releaseOrderStock(tx, before.id);
+      const wos = await tx.workOrder.findMany({ where: { orderId: before.id } });
+      for (const w of wos) await releaseMaterials(tx, w.id);
+      return tx.order.update({ where: { id: before.id }, data: { stage: 'CANCELLED', events: { create: { text: `Cancelled by ${req.user!.name}` } } } });
+    });
     logActivity(req, `cancelled order ${order.code}`, 'order', order.id);
   }
   res.status(204).end();
@@ -125,7 +136,7 @@ export const requests = Router();
 
 requests.get('/', guard, ah(async (req, res) => {
   const status = queryEnum(RequestStatus, req.query.status, 'status');
-  res.json(await prisma.request.findMany({ where: { status }, orderBy: { createdAt: 'desc' }, take: 300 }));
+  res.json(await prisma.request.findMany({ where: { status }, include: { quotations: { select: { id: true, code: true, status: true } } }, orderBy: { createdAt: 'desc' }, take: 300 }));
 }));
 
 requests.patch('/:id', guard, ah(async (req, res) => {
@@ -136,6 +147,23 @@ requests.patch('/:id', guard, ah(async (req, res) => {
   const row = await prisma.request.update({ where: { id: before.id }, data: { status } });
   logActivity(req, `marked website request from ${row.name} as ${status.toLowerCase()}`, 'request', row.id);
   res.json(row);
+}));
+
+/** Finds or creates the customer for a website request, so sales can prepare a quotation for it. */
+requests.post('/:id/customer', guard, ah(async (req, res) => {
+  const reqRow = await prisma.request.findUniqueOrThrow({ where: { id: req.params.id } });
+  const match = reqRow.phone ? { phone: reqRow.phone } : reqRow.email ? { email: reqRow.email } : null;
+  const customer = (match ? await prisma.customer.findFirst({ where: match }) : null) ?? (await prisma.customer.create({
+    data: {
+      name: reqRow.company || reqRow.name, phone: reqRow.phone || null, email: reqRow.email, telegram: reqRow.telegram,
+      type: reqRow.company ? 'BUSINESS' : 'INDIVIDUAL', country: reqRow.country, organizationType: reqRow.organizationType, isDemo: reqRow.isDemo,
+      address: (reqRow.details as Record<string, string> | null)?.deliveryLocation ?? null,
+      notes: reqRow.company ? `Contact: ${reqRow.name}` : '',
+    },
+  }));
+  if (reqRow.status === 'NEW') await prisma.request.update({ where: { id: reqRow.id }, data: { status: 'CONTACTED' } });
+  logActivity(req, `opened customer ${customer.name} from request ${reqRow.code ?? ''}`, 'customer', customer.id);
+  res.json(customer);
 }));
 
 /**
@@ -163,6 +191,7 @@ requests.post('/:id/convert', guard, ah(async (req, res) => {
           email: reqRow.email,
           telegram: reqRow.telegram,
           type: extra.customerType ?? (reqRow.company ? 'BUSINESS' : 'INDIVIDUAL'),
+          country: reqRow.country, organizationType: reqRow.organizationType, isDemo: reqRow.isDemo,
           notes: [reqRow.company ? `Contact: ${reqRow.name}` : '', reqRow.country ? `Country: ${reqRow.country}` : ''].filter(Boolean).join(' · '),
         },
       }));
@@ -174,6 +203,7 @@ requests.post('/:id/convert', guard, ah(async (req, res) => {
         type: reqRow.type,
         title: (enquiry || reqRow.message).slice(0, 80) || reqRow.type.replace(/_/g, ' ').toLowerCase(),
         dueDate: reqRow.neededBy,
+        isDemo: reqRow.isDemo,
         notes: [reqRow.message, reqRow.currency ? `Quote in ${reqRow.currency}` : '', reqRow.attachmentUrl ? `Attachment: ${reqRow.attachmentUrl}` : ''].filter(Boolean).join('\n'),
         events: { create: [{ text: 'Request received from the website', createdAt: reqRow.createdAt }, { text: `Converted to an order by ${req.user!.name}` }] },
       },

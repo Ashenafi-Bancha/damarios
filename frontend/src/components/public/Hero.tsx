@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { useBlock, useSite } from './SiteContext';
@@ -53,7 +54,7 @@ export default function Hero() {
   }, []);
 
   const pillars = am ? BRAND.pillarsAm : BRAND.pillars;
-  const links = ['#production', '#training', '#placement'];
+  const links = ['/manufacturing', '/training', '/training#placement'];
 
   return (
     <section ref={section} aria-label={tx('Welcome', 'እንኳን ደህና መጡ')} className="dark relative isolate flex min-h-[calc(100svh-86px)] flex-col overflow-hidden bg-ink-deep text-white">
@@ -91,15 +92,16 @@ export default function Hero() {
             <span className="mt-3 block text-[10.5px] font-medium uppercase tracking-[.24em] text-white/70 md:text-xs">{brandLine(am)}</span>
           </h1>
 
-          <p className={'mt-8 font-serif font-medium tracking-tight ' + (am ? 'text-[40px] leading-[1.15] sm:text-[54px] lg:text-[66px]' : 'text-[50px] leading-[.98] sm:text-[72px] lg:text-[92px]')}>
+          <p className={'mt-8 font-serif font-medium tracking-tight ' + (am ? 'text-[34px] leading-[1.18] sm:text-[46px] lg:text-[56px]' : 'text-[44px] leading-[1] sm:text-[62px] lg:text-[78px]')}>
             <RiseText key={lang} text={hero.headline} />
           </p>
 
           <p className={'mt-7 max-w-[560px] text-[17px] leading-relaxed text-white/80 md:text-lg ' + fade(0.9).className} style={fade(0.9).style}>{hero.body}</p>
 
           <div className={'mt-10 flex flex-wrap gap-3 ' + fade(1.05).className} style={fade(1.05).style}>
-            <a href="#enquiry" className="btn btn-gold">{tx('Order from us', 'ይዘዙን')}</a>
-            <a href="#apply" className="btn btn-ghost">{tx('Apply to train', 'ለስልጠና ያመልክቱ')} <ArrowRight className="h-4 w-4" /></a>
+            <Link href="/products" className="btn btn-gold">{tx('Explore products', 'ምርቶችን ይመልከቱ')}</Link>
+            <Link href="/custom-orders" className="btn btn-ghost">{tx('Request a quote', 'ዋጋ ይጠይቁ')}</Link>
+            <Link href="/training#apply" className="btn btn-ghost border-transparent">{tx('Apply for training', 'ለስልጠና ያመልክቱ')} <ArrowRight className="h-4 w-4" /></Link>
           </div>
         </div>
       </motion.div>

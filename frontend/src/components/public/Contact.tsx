@@ -101,10 +101,10 @@ export function Footer() {
   }
 
   const cols: [string, [string, string][]][] = [
-    [tx('Production', 'ምርት'), [[tx('Garments', 'አልባሳት'), '#production'], [tx('Workwear & uniforms', 'የሥራ አልባሳትና ዩኒፎርሞች'), '#workwear'], [tx('Why choose us', 'ለምን እኛን'), '#why'], [tx('Spices', 'ቅመማ ቅመም'), '#production'], [tx('Wholesale & export', 'ጅምላ እና ኤክስፖርት'), '#enquiry']]],
-    [tx('Training', 'ስልጠና'), [[tx('Fashion design', 'ፋሽን ዲዛይን'), '#training'], [tx('Culinary arts', 'የምግብ ዝግጅት'), '#training'], [tx('Beautification', 'የውበት ሙያ'), '#training'], [tx('Apply', 'ያመልክቱ'), '#apply']]],
-    [tx('Placement', 'የሥራ ምደባ'), [[tx('How it works', 'እንዴት ይሠራል'), '#placement'], [tx('For employers', 'ለቀጣሪዎች'), '#hire'], [tx('For graduates', 'ለምሩቃን'), '#apply']]],
-    [tx('Damario’s', 'ዳማሪዮስ'), [[tx('About', 'ስለ እኛ'), '#about'], [tx('Why it matters', 'ለምን አስፈላጊ ነው'), '#impact'], [tx('Partners & investors', 'አጋሮች እና ባለሀብቶች'), '#partners'], [tx('Gallery', 'የፎቶ ማዕከል'), '#gallery'], [tx('News', 'ዜና'), '#news'], ...(site.jobs.length ? [[tx('Careers', 'ሥራ'), '#careers'] as [string, string]] : []), [tx('Contact', 'ያግኙን'), '#contact']]],
+    [tx('Shop & order', 'ይግዙ እና ይዘዙ'), [[tx('All products', 'ሁሉም ምርቶች'), '/products'], [tx('Workwear & uniforms', 'የሥራ አልባሳትና ዩኒፎርሞች'), '/products?category=Workwear'], [tx('Custom & bulk orders', 'ልዩ እና ጅምላ ትዕዛዝ'), '/custom-orders'], [tx('Track an order', 'ትዕዛዝ ይከታተሉ'), '/track'], [tx('My account', 'የእኔ መለያ'), '/portal']]],
+    [tx('Manufacturing', 'ማምረት'), [[tx('How we make it', 'እንዴት እንሠራለን'), '/manufacturing'], [tx('Quality control', 'የጥራት ቁጥጥር'), '/manufacturing#quality'], [tx('Why choose us', 'ለምን እኛን'), '/about#why'], [tx('Wholesale & export', 'ጅምላ እና ኤክስፖርት'), '/custom-orders']]],
+    [tx('Skills', 'ክህሎት'), [[tx('Training programs', 'የስልጠና ፕሮግራሞች'), '/training'], [tx('Apply', 'ያመልክቱ'), '/training#apply'], [tx('Job placement', 'የሥራ ምደባ'), '/training#placement'], [tx('Hire our graduates', 'ምሩቆቻችንን ይቅጠሩ'), '/training#hire'], [tx('Verify a certificate', 'ሰርተፊኬት ያረጋግጡ'), '/track?tab=certificate']]],
+    [tx('Damario’s', 'ዳማሪዮስ'), [[tx('About us', 'ስለ እኛ'), '/about'], [tx('Our impact', 'ተጽዕኖአችን'), '/impact'], [tx('Partners & investors', 'አጋሮች እና ባለሀብቶች'), '/impact#partners'], [tx('News & insights', 'ዜና እና ዕይታዎች'), '/news'], ...(site.jobs.length ? [[tx('Careers', 'ሥራ'), '/news#careers'] as [string, string]] : []), [tx('Contact', 'ያግኙን'), '/contact']]],
   ];
 
   return (
@@ -134,7 +134,7 @@ export function Footer() {
             {cols.map(([h, links]) => (
               <div key={h} className="flex flex-col gap-3">
                 <span className="font-semibold text-white">{h}</span>
-                {links.map(([n, href]) => <a key={n} href={href} className="py-0.5 hover:text-gold">{n}</a>)}
+                {links.map(([n, href]) => <Link key={n} href={href} className="py-0.5 hover:text-gold">{n}</Link>)}
               </div>
             ))}
           </div>

@@ -1,4 +1,4 @@
-import HomePage from '@/components/public/HomePage';
+import HomeSections from '@/components/public/HomePage';
 import { getSite } from '@/lib/site';
 import { SITE_URL } from '@/lib/siteUrl';
 import { BRAND } from '@/lib/brand';
@@ -16,7 +16,7 @@ function structuredData(site: SiteData) {
     '@type': ['Organization', 'LocalBusiness'],
     name: BRAND.name,
     alternateName: [BRAND.nameAm, 'Damarios Apparel Hub', 'DaMarios'],
-    slogan: 'Garment Production · Skill Training · Global Placement',
+    slogan: 'Creating Quality Garments. Building Skills. Empowering Opportunities.',
     url: SITE_URL,
     logo: `${SITE_URL}/brand/logo-mark.png`,
     image: `${SITE_URL}/images/damarios-building.jpg`,
@@ -38,7 +38,7 @@ export default async function Home() {
     <>
       {/* "<" is escaped so text from the admin can never close this script tag. */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(site)).replace(/</g, '\\u003c') }} />
-      <HomePage initial={site} />
+      <HomeSections />
     </>
   );
 }

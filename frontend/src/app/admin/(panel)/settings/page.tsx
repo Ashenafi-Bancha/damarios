@@ -7,12 +7,13 @@ import { api, refreshWebsite } from '@/lib/api';
 import { ErrorNote, Loading, PageHeader, useAction, useApi } from '@/components/admin/ui';
 
 type S = Record<string, unknown>;
-type Tab = 'business' | 'contact' | 'payroll' | 'payments' | 'notifications';
+type Tab = 'business' | 'contact' | 'payroll' | 'payments' | 'notifications' | 'approvals';
 interface Bracket { from: number; to: number | null; rate: number; deduction: number }
 
 const TABS: { id: Tab; name: string }[] = [
   { id: 'business', name: 'Business details' }, { id: 'contact', name: 'Contact & social' },
   { id: 'payroll', name: 'Payroll & tax' }, { id: 'payments', name: 'Payment methods' }, { id: 'notifications', name: 'Notifications' },
+  { id: 'approvals', name: 'Approvals' },
 ];
 
 function Text({ label, value, onChange, placeholder, type = 'text', className, help, maxLength = 200, min, max }: {
@@ -60,6 +61,7 @@ export default function SettingsPage() {
               className={clsx('min-h-[46px] rounded-[10px] px-3.5 text-left text-sm', tab === t.id ? 'bg-[#EAF1FB] font-bold' : 'hover:bg-paper')}>{t.name}</button>
           ))}
         </nav>
+        {tab === 'approvals' ? <Approvals /> : (
         <form onSubmit={save} className="card flex flex-[3_1_560px] flex-col gap-4 p-[22px]">
           {tab === 'business' && (
             <>
@@ -152,7 +154,40 @@ export default function SettingsPage() {
             {saved && <span role="status" className="text-sm font-semibold text-[#1E6B34]">Saved</span>}
           </div>
         </form>
+        )}
       </div>
     </>
+  );
+}
+
+/** Who may approve what. The server checks these rules on every approval; the owner can always approve. */
+function Approvals() {
+  const rules = useApi<{ key: string; label: string; roles: string[] }[]>('/admin/approvals');
+  const roles = useApi<{ id: string; label: string; portal: boolean }[]>('/admin/roles');
+  const [draft, setDraft] = useState<Record<string, string[]>>({});
+  const [saved, setSaved] = useState(false);
+  const act = useAction();
+  useEffect(() => { if (rules.data) setDraft(Object.fromEntries(rules.data.map((r) => [r.key, r.roles]))); }, [rules.data]);
+  const staff = (roles.data ?? []).filter((r) => !r.portal && r.id !== 'OWNER');
+  const toggle = (k: string, role: string) => { setSaved(false); setDraft((d) => ({ ...d, [k]: d[k]?.includes(role) ? d[k].filter((x) => x !== role) : [...(d[k] ?? []), role] })); };
+  if (!rules.data || !roles.data) return <div className="card flex-[3_1_560px]"><Loading /></div>;
+  return (
+    <div className="card flex flex-[3_1_560px] flex-col gap-4 p-[22px]">
+      <h2 className="font-display text-xl font-bold">Approval rules</h2>
+      <p className="-mt-2 text-sm text-muted">Tick the roles allowed to approve each step. The super administrator can always approve. People also need access to the module (Users &amp; roles).</p>
+      <div className="-mx-[22px] overflow-x-auto px-[22px]">
+        <table className="w-full min-w-[720px] text-sm">
+          <thead><tr><th className="th">Approval</th>{staff.map((r) => <th key={r.id} className="th text-center text-[11px] leading-tight">{r.label}</th>)}</tr></thead>
+          <tbody>{rules.data.map((rule) => (
+            <tr key={rule.key}><td className="td font-semibold">{rule.label}</td>{staff.map((r) => <td key={r.id} className="td text-center"><input type="checkbox" aria-label={`${r.label} can approve ${rule.label}`} checked={!!draft[rule.key]?.includes(r.id)} onChange={() => toggle(rule.key, r.id)} className="h-4 w-4 accent-teal" /></td>)}</tr>
+          ))}</tbody>
+        </table>
+      </div>
+      <ErrorNote error={act.error} />
+      <div className="flex items-center gap-3 border-t border-[#ECF1F8] pt-4">
+        <button type="button" disabled={act.busy} onClick={async () => { if (await act.run(() => api('/admin/settings/approvals', { method: 'PUT', body: { value: draft } }))) { setSaved(true); rules.reload(); } }} className="a-btn a-btn-gold min-h-[44px]">{act.busy ? 'Saving…' : 'Save approval rules'}</button>
+        {saved && <span role="status" className="text-sm font-semibold text-[#1E6B34]">Saved</span>}
+      </div>
+    </div>
   );
 }

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Bar, Empty, ErrorNote, Loading, PageHeader, Pill, Stat, useApi } from '@/components/admin/ui';
 import { useMe } from '@/components/admin/AdminShell';
+import Overview from '@/components/admin/Overview';
 import { etb, gcDate, label, periodLabel, shortEtb, timeAgo } from '@/lib/format';
 
 interface Dash {
@@ -116,6 +117,9 @@ export default function Dashboard() {
           ))}
         </section>
       </div>
+
+      <h2 className="mt-2 font-display text-xl font-bold">Enterprise overview</h2>
+      <Overview />
 
       <p className="text-[13px] text-muted">Income in the last 30 days: {etb(k.income30)} · Expenses: {etb(k.expense30)}</p>
     </>

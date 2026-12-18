@@ -1,11 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import BrandLogo from '@/components/BrandLogo';
 import clsx from 'clsx';
-import { Menu, X } from 'lucide-react';
+import { Menu, ShoppingBag, UserRound, X } from 'lucide-react';
 import { useSite } from './SiteContext';
+import { useCart } from '@/lib/cart';
 import type { Lang } from '@/lib/types';
 
 const LANGS: { id: Lang; short: string; name: string }[] = [
@@ -31,7 +34,9 @@ function LangSwitch({ dark = false, className = '' }: { dark?: boolean; classNam
 }
 
 export default function Header() {
-  const { t, tx, site, lang } = useSite();
+  const { tx, lang } = useSite();
+  const { count } = useCart();
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -45,43 +50,50 @@ export default function Header() {
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
   }, [open]);
+  useEffect(() => setOpen(false), [pathname]);
 
   const links = [
-    { href: '#top', name: t.home },
-    { href: '#about', name: t.about },
-    { href: '#production', name: t.production },
-    { href: '#training', name: t.training },
-    { href: '#placement', name: tx('Placement', 'የሥራ ምደባ') },
-    { href: '#gallery', name: t.gallery },
-    { href: '#news', name: t.news },
-    // Shown only while at least one job is open.
-    ...(site.jobs.length ? [{ href: '#careers', name: tx('Careers', 'ሥራ') }] : []),
-    { href: '#contact', name: t.contact },
+    { href: '/about', name: tx('About', 'ስለ እኛ') },
+    { href: '/products', name: tx('Products', 'ምርቶች') },
+    { href: '/manufacturing', name: tx('Manufacturing', 'ማምረት') },
+    { href: '/custom-orders', name: tx('Custom & bulk', 'ልዩ እና ጅምላ') },
+    { href: '/training', name: tx('Training', 'ስልጠና') },
+    { href: '/impact', name: tx('Impact', 'ተጽዕኖ') },
+    { href: '/news', name: tx('News', 'ዜና') },
+    { href: '/contact', name: tx('Contact', 'ያግኙን') },
   ];
-  // Phone menu: the same links, plus the two actions placed after their sections.
-  const menuLinks = [...links.slice(0, 3), { href: '#enquiry', name: t.enquire }, links[3], { href: '#apply', name: t.apply }, ...links.slice(4)];
+  const menuLinks = [{ href: '/', name: tx('Home', 'መነሻ') }, ...links, { href: '/track', name: tx('Track an order', 'ትዕዛዝ ይከታተሉ') }, { href: '/portal', name: tx('My account', 'የእኔ መለያ') }];
+  const active = (href: string) => pathname === href || (href !== '/' && pathname.startsWith(href + '/'));
 
   return (
     <>
       <header className={clsx('sticky top-0 z-40 border-b transition-all duration-300', scrolled ? 'border-ivory-line bg-ivory/85 backdrop-blur-md' : 'border-ivory-line bg-ivory')}>
         <div className={clsx('wrap flex items-center justify-between gap-5 transition-all duration-300', scrolled ? 'min-h-[68px]' : 'min-h-[86px]')}>
-          <a href="#top" aria-label={tx('Damario’s Apparel Hub home', 'ዳማሪዮስ አፓረል ሀብ መነሻ')} className="flex items-center text-ink">
+          <Link href="/" aria-label={tx('Damario’s Apparel Hub home', 'ዳማሪዮስ አፓረል ሀብ መነሻ')} className="flex items-center text-ink">
             {/* The short logo (mark + DAMARIO'S / APPAREL HUB): the full name and brand line are in the hero just below. */}
             <BrandLogo size="sm" short am={lang === 'am'} className={clsx('transition-transform duration-300', scrolled && 'scale-95')} />
-          </a>
-          <nav aria-label={tx('Main', 'ዋና ማውጫ')} className="hidden items-center gap-6 xl:flex">
+          </Link>
+          <nav aria-label={tx('Main', 'ዋና ማውጫ')} className="hidden items-center gap-5 xl:flex 2xl:gap-6">
             {links.map((l) => (
-              <a key={l.href} href={l.href} className="group relative py-3.5 text-sm font-medium tracking-wide text-ink">
+              <Link key={l.href} href={l.href} aria-current={active(l.href) ? 'page' : undefined} className={clsx('group relative py-3.5 text-[13.5px] font-medium tracking-wide', active(l.href) ? 'text-teal' : 'text-ink')}>
                 {l.name}
-                <span className="absolute inset-x-0 bottom-2 h-px origin-left scale-x-0 bg-teal transition-transform duration-300 group-hover:scale-x-100" />
-              </a>
+                <span className={clsx('absolute inset-x-0 bottom-2 h-px origin-left bg-teal transition-transform duration-300 group-hover:scale-x-100', active(l.href) ? 'scale-x-100' : 'scale-x-0')} />
+              </Link>
             ))}
           </nav>
-          <div className="flex items-center gap-2.5">
-            <LangSwitch />
-            <a href="#enquiry" className="btn btn-line hidden min-h-[46px] px-6 lg:inline-flex">{t.enquire}</a>
-            <a href="#apply" className="btn btn-ink hidden min-h-[46px] px-[22px] sm:inline-flex">{t.apply}</a>
-            <button type="button" onClick={() => setOpen(true)} aria-label={t.menu} aria-expanded={open}
+          <div className="flex items-center gap-2">
+            <LangSwitch className="hidden sm:flex" />
+            <Link href="/portal" aria-label={tx('My account', 'የእኔ መለያ')} title={tx('My account', 'የእኔ መለያ')}
+              className="hidden h-11 w-11 flex-none items-center justify-center rounded-full text-ink transition-colors hover:bg-ivory-warm sm:flex">
+              <UserRound className="h-5 w-5" strokeWidth={1.6} />
+            </Link>
+            <Link href="/cart" aria-label={tx(`Cart, ${count} items`, `ጋሪ፣ ${count} ዕቃዎች`)} title={tx('Cart', 'ጋሪ')}
+              className="relative flex h-11 w-11 flex-none items-center justify-center rounded-full text-ink transition-colors hover:bg-ivory-warm">
+              <ShoppingBag className="h-5 w-5" strokeWidth={1.6} />
+              {count > 0 && <span className="absolute right-0.5 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-teal px-1 text-[10px] font-bold text-white">{count > 99 ? '99+' : count}</span>}
+            </Link>
+            <Link href="/custom-orders" className="btn btn-ink hidden min-h-[46px] px-[22px] lg:inline-flex">{tx('Request a quote', 'ዋጋ ይጠይቁ')}</Link>
+            <button type="button" onClick={() => setOpen(true)} aria-label={tx('Menu', 'ማውጫ')} aria-expanded={open}
               className="flex h-12 w-12 flex-none items-center justify-center rounded-full border border-ink text-ink transition-colors hover:bg-ink hover:text-white xl:hidden">
               <Menu className="h-5 w-5" strokeWidth={1.6} />
             </button>
@@ -91,7 +103,7 @@ export default function Header() {
 
       <AnimatePresence>
         {open && (
-          <motion.div className="fixed inset-0 z-50 flex flex-col bg-ink text-white" role="dialog" aria-modal="true" aria-label={t.menu}
+          <motion.div className="fixed inset-0 z-50 flex flex-col bg-ink text-white" role="dialog" aria-modal="true" aria-label={tx('Menu', 'ማውጫ')}
             initial={{ clipPath: 'circle(0% at 95% 5%)' }} animate={{ clipPath: 'circle(150% at 95% 5%)' }} exit={{ clipPath: 'circle(0% at 95% 5%)' }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
             <div className="wrap flex min-h-[86px] items-center justify-between">
@@ -100,16 +112,20 @@ export default function Header() {
                 <X className="h-5 w-5" strokeWidth={1.6} />
               </button>
             </div>
-            <nav aria-label={t.menu} className="wrap flex flex-1 flex-col justify-center gap-1 overflow-y-auto pb-8">
+            <nav aria-label={tx('Menu', 'ማውጫ')} className="wrap flex flex-1 flex-col justify-center gap-0.5 overflow-y-auto pb-6">
               {menuLinks.map((l, i) => (
-                <motion.a key={l.href} href={l.href} onClick={() => setOpen(false)}
-                  initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 + i * 0.05 }}
-                  className="flex items-baseline justify-between border-b border-ink-line py-2.5 font-serif text-[28px] leading-tight hover:text-gold sm:text-5xl">
-                  <span>{l.name}</span><span className="font-sans text-xs text-muted-dark">{String(i + 1).padStart(2, '0')}</span>
-                </motion.a>
+                <motion.div key={l.href} initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.12 + i * 0.04 }}>
+                  <Link href={l.href} onClick={() => setOpen(false)}
+                    className={clsx('flex items-baseline justify-between border-b border-ink-line py-2 font-serif text-[26px] leading-tight hover:text-gold sm:text-[40px]', active(l.href) && 'text-gold')}>
+                    <span>{l.name}</span><span className="font-sans text-xs text-muted-dark">{String(i + 1).padStart(2, '0')}</span>
+                  </Link>
+                </motion.div>
               ))}
             </nav>
-            <div className="wrap pb-8"><LangSwitch dark className="w-fit" /></div>
+            <div className="wrap flex flex-wrap items-center gap-3 pb-8">
+              <LangSwitch dark className="w-fit" />
+              <Link href="/custom-orders" onClick={() => setOpen(false)} className="btn btn-gold min-h-[44px] px-5">{tx('Request a quote', 'ዋጋ ይጠይቁ')}</Link>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

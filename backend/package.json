@@ -15,7 +15,8 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio",
     "demo:record": "node scripts/record-demo.cjs",
-    "release": "prisma migrate deploy && tsx prisma/seed.ts --first-run"
+    "release": "prisma migrate deploy && tsx prisma/seed.ts --first-run",
+    "db:demo": "tsx prisma/demo.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

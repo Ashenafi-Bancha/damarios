@@ -81,7 +81,24 @@ export function requireModule(module: ModuleName) {
   };
 }
 
+/** Staff only: customer and student portal accounts never reach the admin API. */
+export function requireStaff(req: Request, _res: Response, next: NextFunction) {
+  if (!req.user) return next(new HttpError(401, 'Please log in'));
+  if (req.user.role === 'CUSTOMER' || req.user.role === 'STUDENT') return next(new HttpError(403, 'This account is for the customer or student portal'));
+  next();
+}
+
+/** Portal only: the signed-in customer or student. */
+export function requirePortal(kind: 'CUSTOMER' | 'STUDENT') {
+  return (req: Request, _res: Response, next: NextFunction) => {
+    if (!req.user) return next(new HttpError(401, 'Please log in'));
+    if (req.user.role !== kind) return next(new HttpError(403, kind === 'CUSTOMER' ? 'Please log in with a customer account' : 'Please log in with a student account'));
+    next();
+  };
+}
+
 export async function allowedModules(role: Role): Promise<string[]> {
+  if (role === 'CUSTOMER' || role === 'STUDENT') return [];
   if (role === 'OWNER') {
     const { MODULES } = await import('./modules');
     return [...MODULES];

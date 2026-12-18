@@ -6,6 +6,7 @@ import cookieParser from 'cookie-parser';
 import authRoutes from './routes/auth';
 import publicRoutes from './routes/public';
 import adminRoutes from './routes/admin';
+import portalRoutes from './routes/portal';
 import { LOCAL_UPLOAD_DIR } from './lib/storage';
 import { errorHandler } from './lib/http';
 import { clientIp } from './lib/limits';
@@ -45,6 +46,7 @@ export function createApp() {
   app.use('/api/auth', authRoutes);
   app.use('/api/public', publicRoutes);
   app.use('/api/admin', adminRoutes);
+  app.use('/api/portal', portalRoutes);
   app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));
 
   app.use(errorHandler);

@@ -7,7 +7,7 @@ export const FALLBACK_SITE: SiteData = {
   offline: true,
   openingDate: '2027-01-15',
   content: {
-    hero: block('hero', 'Heritage we *weave*. Skills we *pass on*.', 'Damario’s Apparel Hub makes quality garments for local and international markets, trains young people in fashion design, culinary arts and beautification, and connects skilled graduates with jobs in Ethiopia and abroad.'),
+    hero: block('hero', 'Creating quality *garments*. Building *skills*. Empowering *opportunities*.', 'A garment manufacturing and skills development hub in Wolaita Sodo, Ethiopia, connecting production, innovation, markets and opportunity.'),
     about: block('about', 'Ethiopian weaving, *made modern*.', 'Ethiopia has a rich weaving heritage and a great potential that is still largely untapped. Damario’s Apparel Hub was founded to take this beautiful, overlooked handcraft to a higher level by blending it with modern design. Working with the natural talent and skill of local weavers, we make quality products that meet today’s fashion, and our training center passes these skills on to the next generation. Our work keeps our cultural heritage alive, creates better jobs and income for our artisans, and carries Ethiopia’s name onto the international stage.'),
     vision: block('vision', 'From the loom *to the world*.', 'Our vision is to transform Ethiopia’s under-valued weaving sector into a modern, high-quality creative industry that is ready for the international market.'),
     partners: block('partners', 'Grow *with us*.', 'Cotton farmers, fabric and accessory suppliers, service providers, investors and development partners: Damario’s is building a garment industry in Wolaita Sodo, and we are looking for partners to grow with.'),

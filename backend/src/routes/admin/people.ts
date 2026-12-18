@@ -26,6 +26,8 @@ export const employeeSchema = z.object({
   phone: nullablePhone,
   joinedAt: optionalDate,
   active: z.boolean().default(true),
+  contractType: z.preprocess((v) => (v === '' ? null : v), z.enum(['Permanent', 'Fixed term', 'Probation', 'Casual']).nullable().optional()),
+  contractEnd: z.preprocess((v) => (v === '' ? null : typeof v === 'string' ? new Date(v) : v), z.date().nullable().optional()),
 });
 
 /** Adding an employee: the code (DM-E001…) is generated unless one is typed in. */
